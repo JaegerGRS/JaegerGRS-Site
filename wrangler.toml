@@ -40,6 +40,8 @@ CONTACT_TO = "contact@jaegergrs.com"
 CONTACT_FROM = "website@jaegergrs.com"
 ALLOWED_ORIGINS = "https://jaegergrs.com"
 INBOX_ALLOWED_EMAIL = "contact@jaegergrs.com"
+# Replies sent from /inbox ask people to answer this routed address, so the private Gmail stays hidden.
+INBOX_REPLY_TO = "contact@jaegergrs.com"
 
 # Secrets (never put these here). Set with: npx wrangler secret put <NAME>
 #   RIG_TOKEN        pairing key the PC app uses to send live stats (32+ chars)
@@ -49,7 +51,6 @@ INBOX_ALLOWED_EMAIL = "contact@jaegergrs.com"
 # Inbox variables set after configuring Cloudflare Access:
 #   ACCESS_TEAM_DOMAIN  https://<team>.cloudflareaccess.com
 #   ACCESS_AUD          Access application's audience tag
-#   INBOX_REPLY_TO      contact@jaegergrs.com (only after Email Routing is enabled)
 #
 # Optional variable (off by default): RIG_EMBED_ORIGINS = "https://customer.example" (comma-separated,
 # or "*") lets other websites read GET /api/rig from the browser, which the embed needs.

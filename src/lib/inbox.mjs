@@ -93,7 +93,7 @@ export async function handleInbox(request, env) {
       from: { email: env.CONTACT_FROM, name: 'Jaeger Stratton' },
       replyTo: env.INBOX_REPLY_TO || env.CONTACT_TO,
       subject,
-      text: `${body}\n\n— Jaeger Stratton\n${env.CONTACT_TO}`,
+      text: `${body}\n\n— Jaeger Stratton\n${env.INBOX_REPLY_TO || "https://jaegergrs.com"}`,
     });
   } catch (error) {
     await env.INBOX_DB.prepare('UPDATE inbox_replies SET status = ? WHERE id = ?').bind('failed', replyId).run();
