@@ -4,7 +4,7 @@ Status: plan only. Nothing here has been done. Do not change DNS, tunnels, firew
 
 ## Current state
 
-- The Grey Signal engine runs on the owner's PC and serves the channel site over plain HTTP at `http://94.0.68.77`, via Caddy on port 80 and the engine on `127.0.0.1:8080`.
+- The Grey Signal engine runs on the owner's PC and serves the channel site over plain HTTP at `http://<home IP removed>`, via Caddy on port 80 and the engine on `127.0.0.1:8080`.
 - Browsers show "not secure". The portfolio links to this address.
 - A Cloudflare Worker version of the site exists but is not switched on.
 

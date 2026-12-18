@@ -9,7 +9,33 @@ const group = (name, items) => items && items.length
   ? `<h3 class="rel-cat"><span class="tag">${name}</span></h3><ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>` : '';
 const release = (version, iso, shown, title, summary, cats, kind) => `<article class="release reveal" aria-labelledby="r-${version.replace(/\./g, '-')}"><div><span class="version">v${version}</span><time class="release-date" datetime="${iso}">${shown}</time><span class="rel-kind">${kind}</span></div><div><h2 id="r-${version.replace(/\./g, '-')}">${title}</h2><p>${summary}</p>${ORDER.map(n => group(n, cats[n])).join('')}</div></article>`;
 
-const v030 = release(VERSION, '2026-10-15', '15 October 2026', 'Portfolio repositioning, case studies and accessibility',
+const v040 = release(VERSION, '2026-12-18', '18 December 2026', 'Hire summary, Now section and visual system',
+  'A redesign pass on the home and project pages. The site now opens with a hire summary, shows what is being built this month, and uses one set of visual styles. Statuses that describe the present are dated.', {
+  Features: [
+    'Home page hire summary above the fold: IT technician, PC hardware and developer; UK, remote or hybrid; with links to the evidence.',
+    'A "Now" section on the home page, driven by one data object in <code>src/site/facts.mjs</code>, so it is quick to update.',
+    'Svart Security: Svart AI is described as a private desktop AI where the model runs on the user\'s PC. Target public release is the end of February 2027, and Svart Browser starts in March 2027.',
+    'JaeTheTech (jaethetech.com) is linked as my tech and gaming site.',
+  ],
+  Improvements: [
+    'One visual system: shared type scale, focus styles, reduced-motion handling and sentence-case labels, with text colours checked for WCAG AA contrast.',
+    'Branding: "Jaeger Stratton" is the display name everywhere; JaegerGRS is used only as the handle.',
+    'One "Get in touch" call to action per page, and Changelog listed once in the footer.',
+    'Statuses that describe the present are dated 15 October or 18 December 2026.',
+  ],
+  Fixes: [
+    'Grey Signal: removed every link to a raw IP address over plain HTTP. The project now links to its YouTube and Twitch channels and to its own site, greysignal.uk.',
+    'Removed the visible placeholder labels (for example, photo and screenshot labels that were never filled) and the empty blocks around them. Nothing unverified was added in their place.',
+  ],
+  Security: [
+    'No new third-party hosts, scripts or inline styles. The strict Content Security Policy is unchanged.',
+  ],
+  Documentation: [
+    'README and this changelog updated for the Grey Signal link change and the new "Now" data object.',
+  ],
+}, 'Feature release');
+
+const v030 = release('0.3.0', '2026-10-15', '15 October 2026', 'Portfolio repositioning, case studies and accessibility',
   'The site was reworked from a project showcase into an evidence-led IT portfolio. This is a summary; the full, more detailed log is <a class="text-link inline" href="' + REPO + '" target="_blank" rel="noopener noreferrer">CHANGELOG.md in the repository ↗</a>.', {
   Features: [
     'Rig API restructured as an engineering case study with an architecture diagram, a security review, real screenshots and a corrected install guide. The pricing page is secondary and unchanged in price.',
@@ -59,6 +85,7 @@ export default [
   body: `${hero('Maintenance log', 'Changelog<span class="accent">.</span>', 'A public record of what changed and when. Dates are the real release dates, and nothing is backdated.')}
 <section class="section container">
 <p class="fine">Current version: v${VERSION}. Changes are grouped as Features, Improvements, Fixes, Security and Documentation.</p>
+${v040}
 ${v030}
 ${v020}
 ${v010}

@@ -1,4 +1,4 @@
-import { GREY, SVART, JTT } from '../config.mjs';
+import { SVART, JTT, YT, TWITCH } from '../config.mjs';
 import { STATUS as S, PROFILE as P, PROJECT_COUNT, REPOS } from '../facts.mjs';
 import { sectionHead, hero, cta, img } from '../components.mjs';
 
@@ -10,11 +10,11 @@ const projects = [
     chips: ['Assembly', 'Windows', 'Diagnostics'],
     links: '<a class="text-link" href="{up}projects/hardware/">Read the case study →</a>' },
   { cat: 'software systems', theme: 't-rig', status: S.rigApi, icon: 'API', title: 'Rig API',
-    text: 'Live PC specs and load for a website: a small Windows tray app, a Cloudflare Worker and an embeddable panel. It powers the live panel on this site.',
+    text: 'Live PC specs and load for a website: a small Windows tray app, a Cloudflare Worker and an embeddable panel. It powers the live panel on this site. A hosted version is in early access.',
     chips: ['C#', 'Cloudflare Workers', 'Durable Objects'],
     links: '<a class="text-link" href="{up}projects/rig-api/">Read the case study →</a>' },
   { cat: 'privacy software', theme: 't-svart', status: S.svart, icon: 'S', title: 'Svart Security',
-    text: 'A planned set of privacy tools. The website is live; the tools are at different stages and none should be treated as finished.',
+    text: 'A set of privacy tools. Svart AI is in development, with public release targeted for the end of February 2027; Svart Browser starts in March 2027. None is released yet.',
     chips: ['10 tools planned', 'Privacy by design'],
     links: `<a class="text-link" href="{up}projects/svart-security/">Read the case study →</a><a class="text-link" href="${SVART}" target="_blank" rel="noopener noreferrer">svartsecurity.org ↗</a>` },
   { cat: 'ai software', theme: 't-ae', status: S.jae, icon: 'AE', title: 'JAE',
@@ -24,9 +24,9 @@ const projects = [
   { cat: 'systems creative', theme: 't-grey', status: S.greySignal, logo: true, title: 'Grey Signal',
     text: 'A tactical-shooter gaming content channel, plus the website, Windows app and live rig page I built for it.',
     chips: ['C#', 'Node', 'Live telemetry'],
-    links: `<a class="text-link" href="{up}projects/grey-signal/">Read the case study →</a><a class="text-link" href="${GREY}" target="_blank" rel="noopener noreferrer">Self-hosted site ↗</a>` },
+    links: `<a class="text-link" href="{up}projects/grey-signal/">Read the case study →</a><a class="text-link" href="${YT}" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a class="text-link" href="${TWITCH}" target="_blank" rel="noopener noreferrer">Twitch ↗</a>` },
   { cat: 'creative', theme: 't-jae', status: S.jaethetech, icon: 'J', title: 'JaeTheTech',
-    text: 'A personal technical site in plain HTML, CSS and JavaScript, with a Cloudflare Worker for passwordless sign-in. It also describes the Personal AI project.',
+    text: 'My tech and gaming site, written in plain HTML, CSS and JavaScript, with a Cloudflare Worker for passwordless sign-in. It also describes the Personal AI project.',
     chips: ['HTML/CSS/JS', 'Cloudflare Workers', 'KV'],
     links: `<a class="text-link" href="{up}projects/jaethetech/">Read the case study →</a><a class="text-link" href="${JTT}" target="_blank" rel="noopener noreferrer">jaethetech.com ↗</a>` },
   { cat: 'ai creative', theme: 't-story', status: S.storyAi, icon: '▶', title: 'YouTube AI Story',
@@ -51,7 +51,7 @@ const evidence = [
   { name: 'JAE', have: [`Public ${gh(REPOS.jae, 'source')} and ${gh(REPOS.jae + '/actions', 'GitHub Actions run history')}.`, 'Architecture and pipeline diagrams, with the known limitations listed.'],
     todo: ['Screenshots of the running application.', 'A first release and a run of the MSI workflow, with the result.'] },
   { name: 'Grey Signal', have: ['Screenshots of the site home page and the live rig page, and the channel artwork.', 'An architecture diagram and a written plan for moving off plain HTTP.'],
-    todo: ['Screenshots of the Windows control app.', 'Installer test notes.', 'The HTTPS move itself, once approved.'] },
+    todo: ['Screenshots of the Windows control app.', 'Installer test notes.', 'The HTTPS move itself, once approved, and a public link to the web app.'] },
   { name: 'JaeTheTech', have: [`Public ${gh(REPOS.jaethetech, 'repository')} and two site screenshots.`],
     todo: ['Screenshots and a description of the Personal AI features that exist today.', 'A measured performance result for the site.'] },
   { name: 'YouTube AI Story', have: ['Architecture and pipeline diagrams, with each stage marked as implemented, partial or planned.'],
@@ -62,6 +62,7 @@ const evidenceCard = e => `<article class="card"><h3>${e.name}</h3><p class="kic
 
 const statuses = [
   ['Released', 'Working and in use. It may still receive updates.'],
+  ['Early access', 'Running for a few sites by enquiry. Not yet open to all customers.'],
   ['Active', 'Running and maintained, with ongoing work.'],
   ['Prototype', 'Runs, but is early and incomplete.'],
   ['In development', 'Being built. Parts exist; it is not ready to rely on.'],
@@ -71,7 +72,7 @@ const statuses = [
 export default [
 {
   file: 'projects/index.html', section: 'projects',
-  title: 'Projects', desc: 'Selected technical work by Jaeger Stratton: PC hardware, the Rig API, Svart Security, JAE, Grey Signal, JaeTheTech and YouTube AI Story, each with a status and a case study.',
+  title: 'Projects', desc: 'Selected work by Jaeger Stratton: PC hardware, Rig API, Svart Security, JAE, Grey Signal, JaeTheTech and YouTube AI Story, with status and case studies.',
   crumbs: [['Projects']],
   body: `${hero('Projects', 'Selected <span class="gradient">technical work.</span>', 'An overview of the systems, applications and independent projects I have developed, maintained and tested. Each case study sets out what the project is for, how it was built and where it stands now.')}
 <section class="section container">${sectionHead('Directory', `${PROJECT_COUNT} projects.`, 'Practical IT work first, then software, privacy, AI and content.')}
@@ -79,12 +80,12 @@ export default [
 <div class="grid g3" data-project-grid>
 ${projects.map(card).join('\n')}
 </div>
-<p class="fine">Real screenshots and photographs are being added to each case study as they are gathered. Nothing on these pages is mock-up data.</p></section>
+<p class="fine">Statuses and evidence are as of 18 December 2026. Screenshots and photographs are added to each case study only when they exist. Nothing on these pages is mock-up data.</p></section>
 <section class="section container" id="evidence">${sectionHead('Evidence', 'What you can check.', 'Per project: the evidence that exists today, and the content still to be gathered. I add evidence only when I have it.')}
 <div class="grid g2">
 ${evidence.map(evidenceCard).join('\n')}
 </div>
-<p class="fine">Where a screenshot or photograph is not listed as available, it has not been published. Evidence is added only from real work.</p></section>
+<p class="fine">Anything not listed under "Available now" has not been published. Evidence is added only from real work.</p></section>
 <section class="section muted"><div class="container">${sectionHead('Status key', 'What the labels mean.', 'Used the same way on every card and case study.')}
 <dl class="statuses">${statuses.map(([t, d]) => `<div><dt><span class="tag">${t}</span></dt><dd>${d}</dd></div>`).join('')}</dl></div></section>
 ${cta('Want to talk about<br>any of these?', 'Happy to go deeper on how anything here was built.')}`,

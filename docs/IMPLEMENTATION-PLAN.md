@@ -24,7 +24,7 @@ The work was done as small, separately verified, committed and deployed changes,
 
 ## Phase 6: Security and final verification: done, with owner decisions outstanding
 - Final checks on 15 October 2026: all 26 pages and the sitemap and robots.txt return 200; internal links pass (709); every external link resolves (LinkedIn blocks automated requests, so check it by hand); the live panel reports online with the allowlisted fields only.
-- HTTP link: the only plain-HTTP link is the Grey Signal site at `http://94.0.68.77`. The migration plan is in `docs/GREY-SIGNAL-HTTPS-MIGRATION.md` and needs your approval.
+- HTTP link: the only plain-HTTP link is the Grey Signal site at `http://<home IP removed>`. The migration plan is in `docs/GREY-SIGNAL-HTTPS-MIGRATION.md` and needs your approval.
 
 ## Acceptance check (15 October 2026)
 

@@ -1,4 +1,4 @@
-import { JTT } from '../config.mjs';
+import { JTT, JTT_TWITCH } from '../config.mjs';
 import { STATUS as S, REPOS } from '../facts.mjs';
 import { ext, int, links, sectionHead, facts, hero, back, backTo, more, faq, img } from '../components.mjs';
 
@@ -6,10 +6,10 @@ const REPO = REPOS.jaethetech;
 
 export default [
 {
-  file: 'projects/jaethetech/index.html', section: 'projects', theme: 't-jae',
-  title: 'JaeTheTech', desc: 'JaeTheTech is my personal technical site: hand-written HTML, CSS and JavaScript with a Cloudflare Worker for sign-in. It also hosts the Personal AI project.',
+  file: 'projects/jaethetech/index.html', section: 'projects', theme: 't-jae', work: 'CreativeWork',
+  title: 'JaeTheTech', desc: 'JaeTheTech is my tech and gaming site: hand-written HTML, CSS and JavaScript with a Cloudflare Worker for sign-in. It also covers Personal AI.',
   crumbs: [['Projects', 'projects/'], ['JaeTheTech']],
-  body: `${hero('Project · Personal technical site', 'Jae<span class="c">The</span>Tech.', 'A personal site for technical writing and software experiments, written in plain HTML, CSS and JavaScript with a small Cloudflare Worker behind it for passwordless sign-in. It is also where the Personal AI project is described.', `<div class="actions"><a class="btn primary" href="${JTT}" target="_blank" rel="noopener noreferrer">Visit jaethetech.com <span aria-hidden="true">↗</span></a><a class="btn secondary" href="${REPO}" target="_blank" rel="noopener noreferrer">Source on GitHub <span aria-hidden="true">↗</span></a></div>`)}
+  body: `${hero('Project · Personal technical site', 'Jae<span class="c">The</span>Tech.', 'My tech and gaming site, for technical writing and software experiments. It is written in plain HTML, CSS and JavaScript, with a small Cloudflare Worker behind it for passwordless sign-in, and it is where the Personal AI project is described.', `<div class="actions"><a class="btn primary" href="${JTT}" target="_blank" rel="noopener noreferrer">Visit jaethetech.com <span aria-hidden="true">↗</span></a><a class="btn secondary" href="${REPO}" target="_blank" rel="noopener noreferrer">Source on GitHub <span aria-hidden="true">↗</span></a></div>`)}
 ${facts(['Status', `${S.jaethetech} · live at jaethetech.com`], ['Role', 'Solo developer (as stated on the site)'], ['Stack', 'HTML, CSS, JavaScript, Cloudflare Workers and KV'], ['Source', 'Public repository, all rights reserved'])}
 <section class="section container">${sectionHead('Overview', 'What the project is.')}<div class="prose"><p>The site has pages for projects, a development roadmap, platforms and an about page, plus a sign-in area with a dashboard and an admin page. The part that is most relevant to employers is the sign-in backend, a single Cloudflare Worker in the repository.</p><p>The channel and content side of JaeTheTech is supporting creative work. This page focuses on the engineering.</p></div></section>
 <section class="section muted"><div class="container">${sectionHead('Engineering', 'What the Worker does.', 'Read from the public repository (worker/auth-worker.js and wrangler.toml).')}<div class="grid g3">
@@ -27,7 +27,7 @@ ${facts(['Status', `${S.jaethetech} · live at jaethetech.com`], ['Role', 'Solo 
 </div></section>
 ${more('Related project.', int('projects/jaethetech/personal-ai/', 'Personal AI', 'The local AI assistant described on this site'), int('projects/jae/', 'JAE', 'A separate local AI codebase with a shared aim'))}
 <section class="section container">${sectionHead('Explore the site', 'Links.')}
-${links(ext(JTT, 'Home', 'jaethetech.com'), ext(JTT + '/projects', 'Projects', 'Personal AI and GitHub repos'), ext(JTT + '/development', 'Development', 'Learning and current work'), ext(JTT + '/roadmap', 'Roadmap', 'Plans and milestones'), ext(REPO, 'Site source', 'GitHub repository'))}</section>
+${links(ext(JTT, 'Home', 'jaethetech.com'), ext(JTT_TWITCH, 'Twitch streams', 'jaethetechgaming'), ext(JTT + '/projects', 'Projects', 'Personal AI and GitHub repos'), ext(JTT + '/development', 'Development', 'Learning and current work'), ext(JTT + '/roadmap', 'Roadmap', 'Plans and milestones'), ext(REPO, 'Site source', 'GitHub repository'))}</section>
 ${back}`,
 },
 {

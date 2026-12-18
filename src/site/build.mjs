@@ -34,4 +34,11 @@ for (const p of pages) {
 const urls = pages.filter(p => p.file !== '404.html').map(p => `${SITE}/${p.file.replace(/index\.html$/, '')}`);
 writeFileSync(join(PUBLIC, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => ` <url><loc>${u}</loc><lastmod>${DATE}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+// robots.txt does not disallow /inbox: a crawler must be able to read the noindex on it. Private pages are kept out of the sitemap.
+writeFileSync(join(PUBLIC, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+writeFileSync(join(PUBLIC, 'site.webmanifest'), `${JSON.stringify({
+  name: 'Jaeger Stratton', short_name: 'Jaeger Stratton', start_url: '/', scope: '/', display: 'browser',
+  background_color: '#0b1017', theme_color: '#0b1017',
+  icons: [{ src: '/assets/icons/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/icons/icon-512.png', sizes: '512x512', type: 'image/png' }],
+}, null, 2)}\n`);
 console.log(`${pages.length} pages written to public/`);

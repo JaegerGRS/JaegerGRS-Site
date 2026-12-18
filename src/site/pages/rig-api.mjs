@@ -6,17 +6,17 @@ const row = (...c) => `<tr>${c.map((x, i) => (i === 0 ? `<th scope="row">${x}</t
 export default [
 {
   file: 'projects/rig-api/index.html', section: 'projects', theme: 't-rig',
-  og: 'social-rig-api.jpg', ogAlt: 'The Rig API live panel showing a Windows PC as Online now, with CPU, GPU and memory meters.',
-  title: 'Rig API case study', desc: 'Rig API case study by Jaeger Stratton: a Windows tray app, an authenticated Cloudflare Worker API and an embeddable live hardware panel, with architecture, security review and limits.',
+  og: 'og-rig-api.png', ogAlt: 'The Rig API live panel showing a Windows PC as Online now, with CPU, GPU and memory meters.',
+  title: 'Rig API case study', desc: 'Rig API case study: a Windows tray app and a Cloudflare Worker that drive a live hardware panel on this site, with architecture and security review.',
   crumbs: [['Projects', 'projects/'], ['Rig API']],
   schema: `\n<script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Rig API',
     applicationCategory: 'DeveloperApplication', operatingSystem: 'Windows 10, Windows 11',
-    description: 'Live PC specs and load for a website: a Cloudflare Worker API, a Windows tray app and an embeddable panel. For small sites and servers.',
+    description: 'Live PC specs and load for a website: a Cloudflare Worker API, a Windows agent and an embeddable panel. Hosted version in early access.',
     author: { '@type': 'Person', name: 'Jaeger Stratton', url: SITE + '/' },
     offers: [['Single site', '29'], ['Done for you', '49'], ['5-site licence', '79']].map(([name, price]) => ({ '@type': 'Offer', name, price, priceCurrency: 'GBP' })),
   })}</script>`,
-  body: `${hero('Project · Case study', 'Rig <span class="gradient">API.</span>', 'A small Windows tray app reports a PC\'s hardware and load to an authenticated Cloudflare Worker, and a web panel shows it live. It is the code behind the live panel on this site, and it can also be bought.', '<div class="actions"><a class="btn primary" href="#live">See it running <span aria-hidden="true">↓</span></a><a class="btn secondary" href="#security">Security review</a></div>')}
+  body: `${hero('Project · Case study', 'Rig <span class="gradient">API.</span>', 'A small Windows tray app reports a PC\'s hardware and load to an authenticated Cloudflare Worker, and a web panel shows it live. It is the code behind the live panel on this site. A hosted version for other websites is in early access.', '<div class="actions"><a class="btn primary" href="#live">See it running <span aria-hidden="true">↓</span></a><a class="btn secondary" href="#security">Security review</a></div>')}
 <section class="section container"><div class="note"><strong>Scope, stated plainly.</strong> One PC reports to one site. It is built and tested for a small personal site, not for fleets of machines or heavy traffic. Nothing here has been independently audited.</div></section>
 ${facts(['Type', 'Windows app + Worker API + embed'], ['Agent size', '25.5 KB (26,112 bytes)'], ['Agent memory, measured', 'About 11 MB working set, 31 MB private, one PC, one sample'], ['Runs on', 'Cloudflare Workers + Durable Objects'])}
 <section class="section container pt0"><div class="two">
@@ -63,78 +63,66 @@ ${row('Replay and brute force', 'TLS protects a request in transit. A replayed r
 <section class="section container pt0"><div class="two">
 <div><p class="kicker">Limits</p><h2 class="title">Current scale and limits.</h2></div>
 <div><ul class="ticks"><li><span>One machine to one site, through one global Durable Object.</span></li><li><span>The agent is Windows only. GPU load, temperature, clock, power and fan come from <code>nvidia-smi</code>, so only NVIDIA GPUs report them.</span></li><li><span>Published specs include CPU, GPU and driver, memory, board maker and model, operating system build and storage totals. No files, network details or personal data are sent.</span></li><li><span>Tested with the Worker test script, a local agent dry run and the live site. Not load tested.</span></li><li><span>Memory and CPU figures are a single measurement on one PC, not a benchmark.</span></li></ul></div></div></section>
-<section class="section container pt0"><div class="note"><strong>Also available as a product.</strong> The same code can be set up for your own small site. That is secondary to this case study. See the <a class="text-link inline" href="{up}projects/rig-api/install/">install guide</a>, <a class="text-link inline" href="{up}projects/rig-api/what-you-get/">what you get</a> and <a class="text-link inline" href="{up}projects/rig-api/pricing/">pricing</a>.</div></section>
-${more('More on the Rig API.', int('projects/rig-api/install/', 'Install', 'Deploy, pair and embed'), int('projects/rig-api/what-you-get/', 'What you get', 'The kit, and its limits'), int('projects/rig-api/pricing/', 'Pricing', 'Secondary: enquiry only'))}
+<section class="section container pt0"><div class="note"><strong>A hosted version, in early access.</strong> The same code is being turned into a service for other sites: each site gets a site ID and one line of HTML, and the Windows app pairs with a one-time code. It is sold per site, by enquiry only, and is not yet open to customers. See the <a class="text-link inline" href="{up}projects/rig-api/install/">install guide</a>, <a class="text-link inline" href="{up}projects/rig-api/what-you-get/">what you get</a> and <a class="text-link inline" href="{up}projects/rig-api/pricing/">early access</a>.</div></section>
+${more('More on the Rig API.', int('projects/rig-api/install/', 'Install', 'Deploy, pair and embed'), int('projects/rig-api/what-you-get/', 'What you get', 'The kit, and its limits'), int('projects/rig-api/pricing/', 'Early access', 'Enquiry only, no prices yet'))}
 ${cta('Questions about<br>the Rig API?', 'Ask about the design, the code or whether it suits your site.')}
 ${back}`,
 },
 {
   file: 'projects/rig-api/install/index.html', section: 'projects', theme: 't-rig',
-  title: 'Rig API install guide', desc: 'How to deploy the Rig API Worker, pair the Windows tray app and embed the live panel on a separate website, including the CORS setting and an absolute script address.',
+  title: 'Rig API install guide', desc: 'How the hosted Rig API is set up for a website: a site ID, one embed line, the Rig Agent Windows app and a one-time pairing code. Early access.',
   crumbs: [['Projects', 'projects/'], ['Rig API', 'projects/rig-api/'], ['Install']],
-  body: `${hero('Rig API · Install', 'Deploy, pair, <span class="gradient">embed.</span>', 'The panel script lives on your Worker, not on your website, so the install has a few steps that matter. They are written here in the order to do them.')}
-<section class="section container"><div class="note"><strong>Honest status.</strong> The Worker is the one that runs this site and has not yet been split into a standalone package. Deploying it to your own Cloudflare account needs Wrangler and some comfort with configuration, which is what the done-for-you option covers. Cloudflare\'s own plan limits and charges apply to your account.</div></section>
-${steps('Order of work', 'Six steps.', 'Deploy the Worker to your Cloudflare account with the bindings below.', 'Set <code>RIG_SETUP</code> to <code>open</code> and <code>RIG_EMBED_ORIGINS</code> to your website\'s address, then deploy again.', 'Run <strong>JaegerRigAgent.exe</strong> on the PC to show, enter your Worker address and press <strong>Get key from site</strong>.', 'Remove <code>RIG_SETUP</code> and deploy again, so nobody else can pair.', 'Add the script tag to your website using the <strong>full</strong> Worker address.', 'Open your website. The panel shows <strong>Online</strong> within a few seconds. Switch the PC off and check it shows <strong>Offline</strong> after about 25 seconds.')}
+  body: `${hero('Rig API · Install', 'Set up in <span class="gradient">six steps.</span>', 'The hosted Rig API is set up for you during early access. These are the steps, in the order they happen, and what you do at each one.')}
+<section class="section container"><div class="note"><strong>Early access, not self-serve.</strong> I create each site for now. This page is not a sign-up, and the service is not yet open to customers. To enquire, use the <a class="text-link inline" href="{up}contact/">contact page</a>.</div></section>
+${steps('Order of work', 'Six steps.', 'Enquire on the contact page. I create your site, which gets a site ID and a site owner key. The owner key is shown once, so keep it private.', 'Paste one line into your website where you want the panel to appear. Use the embed code below with your own site ID.', 'Install <strong>Rig Agent</strong> on the PC. It is a per-user Windows installer, so it needs no administrator rights.', 'On your site\'s owner page, make a pairing code. It looks like RIG-XXXX-XXXX, works once and expires after 15 minutes.', 'Open Rig Agent, choose Connect and paste the code. The tray icon turns green when the PC is reporting.', 'Open your website. The panel shows <strong>Online</strong> within a few seconds. Switch the PC off, and it should show <strong>Offline</strong> after about 25 seconds.')}
 <section class="section container pt0"><div class="two">
-<div><p class="kicker">1 and 2</p><h2 class="title">Worker settings.</h2></div>
-<div><pre class="code" tabindex="0" role="region" aria-label="Wrangler configuration"><code>[[durable_objects.bindings]]
-name = "RIG_HUB"
-class_name = "RigHub"
-
-[[migrations]]
-tag = "v1"
-new_sqlite_classes = ["RigHub"]
-
-[vars]
-RIG_SETUP = "open"                          # remove after pairing
-RIG_EMBED_ORIGINS = "https://your-site.example"</code></pre>
-<ul class="ticks"><li><span><code>RIG_EMBED_ORIGINS</code> takes a comma-separated list of website origins, or <code>*</code> to allow any. It is off by default. Without it, browsers block the panel on your website.</span></li><li><span>Prefer a Cloudflare secret named <code>RIG_TOKEN</code> (32+ characters) if you would rather set the key yourself. It takes priority and switches off site-generated keys.</span></li></ul></div></div></section>
-<section class="section container pt0"><div class="two">
-<div><p class="kicker">5</p><h2 class="title">The script tag.</h2></div>
-<div><pre class="code" tabindex="0" role="region" aria-label="Embed code"><code>&lt;div data-jgrs-rig&gt;&lt;/div&gt;
-&lt;script src="https://YOUR-WORKER-DOMAIN/embed/rig-embed.js" defer&gt;&lt;/script&gt;</code></pre>
-<ul class="ticks"><li><span><strong>Use the full address.</strong> A relative path such as <code>/embed/rig-embed.js</code> resolves to your own website, where the file does not exist, so nothing appears.</span></li><li><span>The optional <code>div</code> marks where the panel goes. Without it the panel floats in the corner. Options on the script tag: <code>data-title</code>, <code>data-theme="light"</code> and <code>data-api</code>.</span></li><li><span>If your website sets a Content Security Policy, allow script, style and connect requests to the Worker domain.</span></li></ul></div></div></section>
+<div><p class="kicker">Step 2</p><h2 class="title">The embed line.</h2></div>
+<div><pre class="code" tabindex="0" role="region" aria-label="Embed code"><code>&lt;div data-rig-site="SITE_ID"&gt;&lt;/div&gt;
+&lt;script src="https://rig.jaegergrs.com/embed.js" async&gt;&lt;/script&gt;</code></pre>
+<ul class="ticks"><li><span><code>SITE_ID</code> is the public site ID from your owner page. It is not secret, but the owner key is.</span></li><li><span>Options on the <code>div</code>: <code>data-theme="dark"</code> or <code>"light"</code>, <code>data-accent="#hex"</code> and <code>data-compact</code>.</span></li><li><span>Add your website's address to the allowed origins on the owner page. Browsers only read the panel from the origins you list.</span></li></ul></div></div></section>
 <section class="section container pt0"><div class="two">
 <div><p class="kicker">Tray icon</p><h2 class="title">Reading the colours.</h2></div>
-<div><ul class="ticks"><li><span><strong>Green:</strong> online and reporting.</span></li><li><span><strong>Orange:</strong> cannot reach the site, or the site has no key yet. Retrying.</span></li><li><span><strong>Red:</strong> the key was rejected. Choose Change key and pair again.</span></li><li><span><strong>Grey:</strong> starting up.</span></li></ul></div></div></section>
+<div><ul class="ticks"><li><span><strong>Green:</strong> online and reporting.</span></li><li><span><strong>Orange:</strong> cannot reach the service, or no key yet. Retrying.</span></li><li><span><strong>Red:</strong> the pairing key was rejected. Make a new pairing code and connect again.</span></li><li><span><strong>Grey:</strong> starting up.</span></li></ul></div></div></section>
 <section class="section container pt0"><div class="two">
-<div><p class="kicker">Testing</p><h2 class="title">What was tested.</h2></div>
-<div><ul class="ticks"><li><span><strong>Tested on 15 October 2026:</strong> a local Worker on one port and a separate website on another. Without <code>RIG_EMBED_ORIGINS</code> the browser blocked the data request. With the website listed, the panel loaded and showed live values. A relative script path was not used because it cannot resolve to the Worker.</span></li><li><span><strong>Not tested:</strong> a deployment on a fresh Cloudflare account, other browsers, or customer websites with strict Content Security Policies.</span></li></ul></div></div></section>
-${faq('Install questions.', ['What happens when my PC is off?', 'The panel shows Offline after about 25 seconds without an update. It keeps the last known specs, labels them as such and hides load and temperature.'], ['Why does the panel not appear on my website?', 'Check three things: the script address is the full Worker address, your website is listed in RIG_EMBED_ORIGINS, and your website\'s Content Security Policy allows the Worker domain.'], ['Is it safe to leave setup open?', 'No. Remove RIG_SETUP once the PC is paired. While it is on, anyone who finds the claim address first can pair, and with the rotate setting they can replace your key.'])}
+<div><p class="kicker">Status</p><h2 class="title">Where this stands.</h2></div>
+<div><ul class="ticks"><li><span><strong>Specified and in early access.</strong> The design covers sites, pairing codes, devices, origins and the public snapshot.</span></li><li><span><strong>The reference code</strong> that runs the panel on this site is the Rig API case study. The multi-site hosted service is still being built.</span></li><li><span><strong>Not tested here:</strong> a customer site with a strict Content Security Policy, other browsers, and more than one site per PC.</span></li></ul></div></div></section>
+${faq('Install questions.', ['What happens when my PC is off?', 'The panel shows Offline after about 25 seconds without an update. It keeps the last known specs, labels them as such and hides load and temperature.'], ['Why does the panel not appear on my website?', 'Check that the embed line has your site ID and the full script address, and that your website is on the allowed origins list on your owner page.'], ['Can one PC feed more than one site?', 'Yes. Rig Agent can connect to several sites. Each site keeps its own owner key, devices, origins and data.'], ['Is the pairing code safe to share?', 'It works once and expires after 15 minutes. Do not share your site owner key, which is separate and never needed on the PC.'])}
 ${backTo('projects/rig-api/', 'Rig API case study')}`,
 },
 {
   file: 'projects/rig-api/pricing/index.html', section: 'projects', theme: 't-rig',
-  title: 'Rig API pricing', desc: 'Rig API pricing: £29 for one site, £49 done-for-you setup, £79 for a five-site licence. One-off payment, enquiry only.',
+  title: 'Rig API early access', desc: 'Rig API early access: sold per site, by enquiry only. No prices are set yet, and there is no checkout or subscription. Enquire to ask about a site.',
   crumbs: [['Projects', 'projects/'], ['Rig API', 'projects/rig-api/'], ['Pricing']],
-  body: `${hero('Rig API · Price', 'One-off <span class="gradient">pricing.</span>', 'Pay once for the kit. There is no subscription from me. Cloudflare\'s own plan limits and charges, if any, apply separately to your account.')}
-<section class="section container"><div class="note">The Rig API is first a portfolio project. Read the <a class="text-link inline" href="{up}projects/rig-api/">case study</a> to see how it works and where its limits are before you enquire.</div></section>
-<section class="section container pt0"><h2 class="sr-only">Licences</h2><div class="grid g3">
-<div class="card reveal"><h3>Single site</h3><p class="lead lead-sm"><strong>£29</strong> one-off</p><p>The Worker API, JaegerRigAgent.exe, the embed files and the setup guide for one website. Updates for v0.x included.</p></div>
-<div class="card reveal"><h3>Done for you</h3><p class="lead lead-sm"><strong>£49</strong> one-off</p><p>Everything above for one site, plus I deploy it to your Cloudflare account and pair your PC with you over chat.</p></div>
-<div class="card reveal"><h3>5-site licence</h3><p class="lead lead-sm"><strong>£79</strong> one-off</p><p>Use it on up to five of your own sites. Good for small agencies and people with several projects.</p></div>
+  body: `${hero('Rig API · Early access', 'Enquire, <span class="gradient">no prices yet.</span>', 'The hosted Rig API is sold per site. No prices are set and there is no checkout. Enquire, and I will reply with what is available and what it would cost.')}
+<section class="section container"><div class="note">The Rig API is first a portfolio project. Read the <a class="text-link inline" href="{up}projects/rig-api/">case study</a> and the <a class="text-link inline" href="{up}projects/rig-api/install/">install guide</a> before you enquire.</div></section>
+<section class="section container pt0"><h2 class="sr-only">How it is sold</h2><div class="grid g3">
+<div class="card reveal"><h3>Per site</h3><p>Each site gets its own site ID, owner key, devices, allowed origins and data. One PC can connect to several sites.</p></div>
+<div class="card reveal"><h3>Early access</h3><p>Enquiry only. I set up each site while the service is in early access, and it is not yet open to customers.</p></div>
+<div class="card reveal"><h3>Price</h3><p>Not set. Any price or term will be stated in writing before you agree to anything.</p></div>
 </div></section>
-<section class="section container pt0"><div class="compare-wrap reveal" tabindex="0" role="region" aria-label="Plans table"><table class="compare"><caption class="sr-only">Plans compared</caption><thead><tr><th scope="col">Plan</th><th scope="col">Sites</th><th scope="col">Setup</th><th scope="col">Price</th></tr></thead><tbody>
-${row('Single site', '1', 'Self-serve with the guide', '£29')}
-${row('Done for you', '1', 'I deploy and pair it with you', '£49')}
-${row('5-site licence', 'Up to 5 of your own', 'Self-serve with the guide', '£79')}</tbody></table></div></section>
-${faq('Before you enquire.', ['Is there a subscription?', 'Not from me. It is a one-off payment. Your own Cloudflare account has its own limits and pricing.'], ['Will it work for my large server or busy site?', 'Probably not yet. It is made for small sites and servers and reports one machine to one site. Ask first if you need more.'], ['How do I pay?', 'Online payment is not set up. Send an enquiry from the contact page and I will reply with the details.'])}
-${cta('Interested?', 'Tell me about your site or server and I will say whether it is a good fit, then send the details.')}
+<section class="section container pt0"><div class="compare-wrap reveal" tabindex="0" role="region" aria-label="Sales status"><table class="compare"><caption class="sr-only">Sales status of the hosted Rig API</caption><thead><tr><th scope="col">Item</th><th scope="col">Status</th></tr></thead><tbody>
+${row('Sites', 'Each site is separate')}
+${row('Setup', 'Done for you during early access')}
+${row('Price', 'Not set')}
+${row('Checkout', 'None. Enquire instead')}
+</tbody></table></div></section>
+${faq('Before you enquire.', ['Is there a subscription?', 'Nothing is on sale yet, so there are no subscription terms. Any terms will be stated in writing first.'], ['Can I pay online now?', 'No. There is no checkout. Send an enquiry from the contact page and I will reply.'], ['Will it work for a large server or a busy site?', 'Probably not yet. It is made for small sites and reports one PC to its sites. Ask first if you need more.'])}
+${cta('Interested in early access?', 'Tell me about your site and what you want to show. I will say whether it fits and reply about early access.')}
 ${backTo('projects/rig-api/', 'Rig API case study')}`,
 },
 {
   file: 'projects/rig-api/what-you-get/index.html', section: 'projects', theme: 't-rig',
-  title: 'Rig API: what you get and limits', desc: 'What the Rig API kit contains: Worker source, Windows tray app and embed files, plus its security properties and limits for small sites and servers.',
+  title: 'Rig API: what you get and limits', desc: 'What the hosted Rig API includes per site: a site ID and embed line, Rig Agent for Windows, pairing codes, and exactly what it shares from your PC.',
   crumbs: [['Projects', 'projects/'], ['Rig API', 'projects/rig-api/'], ['What you get']],
-  body: `${hero('Rig API · The kit', 'The kit and <span class="gradient">its limits.</span>', 'What is included, how it protects the connection, and what it does not do.')}
+  body: `${hero('Rig API · The service', 'What you get, <span class="gradient">and what is not.</span>', 'What the early-access service includes for each site, exactly what it shares from your PC, and its limits.')}
 <section class="section container"><div class="two">
-<div><p class="kicker">Included</p><h2 class="title">What you get.</h2></div>
-<div><ul class="ticks"><li><span>The Worker source: a key-protected POST endpoint, a public GET snapshot and a Durable Object that stores the latest state.</span></li><li><span>JaegerRigAgent.exe, the Windows tray app, with Start with Windows and a key stored using Windows DPAPI.</span></li><li><span><code>rig-embed.js</code> and <code>rig-embed.css</code>, the one-tag panel.</span></li><li><span>The setup guide, and help getting it running as agreed when you enquire.</span></li></ul></div></div></section>
+<div><p class="kicker">Included</p><h2 class="title">Per site.</h2></div>
+<div><ul class="ticks"><li><span>A site ID and a one-line embed for your website. Each site has its own owner key, devices, allowed origins and data.</span></li><li><span><strong>Rig Agent</strong>, a per-user Windows installer with a Start menu shortcut and an optional start with Windows. The pairing key is stored with Windows DPAPI.</span></li><li><span>Pairing codes made on your owner page. Each works once and expires after 15 minutes.</span></li><li><span>A live panel in light or dark theme with an accent colour you choose. It sits in its own shadow DOM, so it does not clash with your site's CSS.</span></li><li><span>An owner page to make pairing codes, see and revoke devices, and edit allowed origins (up to 10).</span></li><li><span>Set-up help as agreed when you enquire.</span></li></ul></div></div></section>
 <section class="section container pt0"><div class="two">
-<div><p class="kicker">Security</p><h2 class="title">What it does.</h2></div>
-<div><ul class="ticks"><li><span>Only a PC holding the pairing key can post updates. The Worker compares keys in constant time. On the PC the key is encrypted with Windows DPAPI for your account.</span></li><li><span>Updates are size limited and rate limited, and every value is whitelisted and cleaned before it is stored.</span></li><li><span>Specs sent: CPU, GPU and driver, memory, board maker and model, operating system build and storage totals, plus load figures. No files, personal data or network details.</span></li><li><span>Strict security headers on responses. Setup mode must be switched off by you after pairing, because it is not closed automatically.</span></li></ul>
+<div><p class="kicker">Privacy</p><h2 class="title">What is shared.</h2></div>
+<div><ul class="ticks"><li><span><strong>Shared:</strong> hardware names (processor, graphics, memory, board and operating system build), load, temperatures, memory use and storage totals.</span></li><li><span><strong>Never shared:</strong> the PC name, your Windows username, IP address, serial numbers or any files.</span></li><li><span>The service filters the data again when it arrives, using the same short list of fields.</span></li><li><span>The live snapshot can be read by anyone who has your site ID. Browsers only read it from the origins you list.</span></li></ul>
 <p class="fine">The full review, including the gaps, is in the <a class="text-link inline" href="{up}projects/rig-api/#security">case study</a>.</p></div></div></section>
-<section class="section container pt0"><div class="note"><strong>Limits, stated plainly:</strong> one PC reports to one site. The app is Windows only, and GPU statistics need an NVIDIA card with <code>nvidia-smi</code>. It is not built for large servers, many machines or heavy traffic, and it has not been independently audited. There is no uptime guarantee, and support is what we agree when you enquire.</div></section>
+<section class="section container pt0"><div class="note"><strong>Limits, stated plainly:</strong> one PC can serve several sites, but the agent is Windows only. GPU statistics need an NVIDIA card with <code>nvidia-smi</code>. It is not built for large fleets or heavy traffic, it has no uptime guarantee and it has not been independently audited. It is not yet open to customers; early access is by enquiry.</div></section>
 ${backTo('projects/rig-api/', 'Rig API case study')}`,
 },
 ];

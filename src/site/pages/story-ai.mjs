@@ -5,8 +5,8 @@ const stage = (name, state, text) => `<div class="card reveal"><span class="tag"
 
 export default [
 {
-  file: 'projects/story-ai/index.html', section: 'projects', theme: 't-story',
-  title: 'YouTube AI Story', desc: 'YouTube AI Story is a local video-generation pipeline in Python: Ollama scripts, local text-to-speech, GPU rendering and similarity checks, with status and limits stated.',
+  file: 'projects/story-ai/index.html', section: 'projects', theme: 't-story', work: 'CreativeWork',
+  title: 'YouTube AI Story', desc: 'YouTube AI Story: a local Python video-generation pipeline with Ollama scripts, local text-to-speech and GPU rendering, with status and limits stated.',
   crumbs: [['Projects', 'projects/'], ['YouTube AI Story']],
   body: `${hero('Project · Automation and AI pipeline · In development', 'YouTube AI <span class="c">Story.</span>', 'A Python pipeline that turns a topic into a finished video on my own PC: a local language model for ideas and scripts, local text-to-speech, video rendering with optional GPU encoding, similarity checks and a file manifest. It is treated here as a technical system, and the page says which parts are only partly built.')}
 ${facts(['Status', `${S.storyAi} · not released`], ['Role', 'Developer'], ['Core stack', 'Python, Ollama, Coqui XTTS, MoviePy and FFmpeg, OpenCV, Flask'], ['Desktop shell', 'Tauri (Rust and TypeScript), early stage'])}
@@ -26,7 +26,7 @@ ${facts(['Status', `${S.storyAi} · not released`], ['Role', 'Developer'], ['Cor
 <div class="card reveal"><h3>Background jobs</h3><p>None. The pipeline runs in the foreground and the Flask server is threaded. A scheduling library is listed as a dependency but the source does not use it, so scheduled or queued jobs are Planned.</p></div>
 <div class="card reveal"><h3>Packaging</h3><p>The Tauri app, named Creator Studio, version 0.1.0, has a build log from 2 September 2026 showing one MSI built. I have not tested installing it. It currently checks and prepares the Python, Ollama and FFmpeg runtime, lists project files and validates a YouTube API key. It does not yet start the pipeline.</p></div>
 </div></section>
-<section class="section muted"><div class="container">${sectionHead('Evidence', 'Screenshots and measurements.', 'None are published yet, and I will not publish invented ones.')}<div class="gallery"><div class="ph"><strong>Screenshot needed</strong><span>Dashboard</span></div><div class="ph"><strong>Screenshot needed</strong><span>Desktop app</span></div><div class="ph"><strong>Output needed</strong><span>A sample rendered frame</span></div><div class="ph"><strong>Benchmark needed</strong><span>Real timings with the hardware and settings stated</span></div></div></div></section>
+<section class="section muted"><div class="container">${sectionHead('Evidence', 'Screenshots and measurements.', 'None are published yet, and I will not publish invented ones.')}<p class="fine">Nothing is published here yet: no screenshots, sample frames or timings. A measurement will be added only once it has been taken with the hardware and settings stated.</p></div></section>
 <section class="section container">${sectionHead('Limits', 'Known limitations.')}<ul class="ticks">
 <li>No automated tests. It has not been independently verified, and I have not recorded any benchmark.</li>
 <li>No upload step. A YouTube upload setting exists in the config, off by default, but I found no upload code.</li>

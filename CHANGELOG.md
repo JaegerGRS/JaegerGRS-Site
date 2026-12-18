@@ -9,6 +9,15 @@ All dates reflect work that actually shipped or was prepared as a release. No fa
 - Windows app: `JaegerRigAgent.exe` now has an icon, version details and a manifest that requests no administrator rights. A per-user Windows installer, `agent\dist\JaegerRigAgent-1.0.0.msi` (built by `npm run msi`), installs to `%LOCALAPPDATA%\Programs\JaegerGRS\Rig Agent` with a Start menu shortcut. The installer was tested on this PC: install, live status on production, uninstall (stops the app, removes files, shortcut and the Start with Windows entry) and reinstall. The installer is not code-signed, so SmartScreen may warn.
 - Organisation: removed `agent/install-startup.ps1` (replaced by the app's own Start with Windows option) and the stale `TASKS.md` tracker (it remains in git history). The README file map and agent README now match the folder contents.
 
+## v0.4.0 - 18 December 2026
+
+- Features: home page hire summary above the fold (IT technician, PC hardware and developer; UK, remote or hybrid) with links to evidence. A "Now" section driven by one data object, `NOW` in `src/site/facts.mjs`.
+- Features: Svart Security describes Svart AI as a private desktop AI where the model runs on the user's PC, with the Svart account setting monthly request and token limits. Target public release is the end of February 2027; Svart Browser starts in March 2027. JaeTheTech is linked as the tech and gaming site.
+- Improvements: one visual system (type scale, focus styles, reduced motion, sentence-case labels, AA contrast). "Jaeger Stratton" is the display name everywhere, with JaegerGRS used only as the handle. One "Get in touch" call to action per page; Changelog listed once in the footer. Present-tense statuses are dated 15 October or 18 December 2026.
+- Fixes: Grey Signal no longer links to a raw IP address over plain HTTP. It links to its YouTube and Twitch channels, and its web app is marked "self-hosted, link coming soon". Visible placeholder labels (photo, screenshot, document and CV labels that were never filled) and the empty blocks around them were removed; nothing unverified was added in their place.
+- Security: no new third-party hosts, scripts or inline styles. The Content Security Policy is unchanged.
+- Documentation: README and CHANGELOG updated for the Grey Signal link change and the `NOW` data object. Checks now fail on the raw IP link, placeholder labels and repeated "Get in touch" calls to action.
+
 ## v0.3.0 - 15 October 2026
 
 - Email workflow prepared, not deployed: built a private D1 inbox for contact-form and inbound email, verified Cloudflare Access JWT authorization, owner replies, archive/restore/delete, and Email Routing MIME parsing. Created the empty D1 database and applied both migrations. Access, sender verification and inbound Email Routing/MX still need setup; see `docs/EMAIL-INBOX-SETUP.md`. No mail was sent and no DNS or production Worker settings were changed.

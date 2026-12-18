@@ -3,11 +3,11 @@ import { ext, int, links, hero, back, backTo, facts, faq, sectionHead } from '..
 
 export default [
 {
-  file: 'projects/jae/index.html', section: 'projects', theme: 't-ae',
-  title: 'JAE: Jaeger Adaptive Engine', desc: 'JAE (Jaeger Adaptive Engine): a prototype local-first AI desktop app built with Tauri, a Python FastAPI backend and a React frontend. Source on GitHub; no release published yet.',
+  file: 'projects/jae/index.html', section: 'projects', theme: 't-ae', work: 'CreativeWork',
+  title: 'JAE: Jaeger Adaptive Engine', desc: 'JAE: a prototype local-first AI desktop app built with Tauri, FastAPI and React. Source on GitHub; no release published yet.',
   crumbs: [['Projects', 'projects/'], ['JAE']],
   body: `${hero('Project · Local-first AI · 2026', 'J<span class="c">A</span>E.', 'A prototype desktop AI app that runs language models on your own PC. It is built with a Tauri shell, a Python backend and a React interface.', `<div class="actions"><a class="btn primary" href="${REPOS.jae}" target="_blank" rel="noopener noreferrer">View source on GitHub <span aria-hidden="true">↗</span></a><a class="btn secondary" href="{up}projects/jae/engineering/">Engineering and CI</a></div>`)}
-${facts(['Status', `${S.jae} · no release yet`], ['Latest version', '0.2.3 (8 Sep 2026)'], ['Platform', 'Windows 10 / 11'], ['Role', 'Developer'])}
+${facts(['Status', `${S.jae} · no release yet`], ['Latest version', '0.2.3 (8 Sep 2026; checked 15 Oct 2026)'],['Platform', 'Windows 10 / 11'], ['Role', 'Developer'])}
 <section class="section container pt0"><div class="two">
 <div><p class="kicker">Overview</p><h2 class="title">What it is.</h2></div>
 <div><p>JAE is a desktop app for chatting with AI models that run locally, so prompts are not sent to a cloud service. The README states that runtime data is local and is not used as a cloud inference backend.</p>
@@ -31,14 +31,14 @@ ${facts(['Status', `${S.jae} · no release yet`], ['Latest version', '0.2.3 (8 S
 <div class="card reveal"><h3>Local models</h3><p>llama.cpp is the only inference provider in the code. The model manifest still contains a placeholder download URL and checksum.</p></div>
 </div></section>
 <section class="section muted"><div class="container">${sectionHead('Known limitations', 'Honest gaps.')}<ul class="ticks"><li><span>Prototype: no release, installer download or screenshots yet.</span></li><li><span>The model manifest holds a placeholder download URL and checksum, so models are not downloadable out of the box.</span></li><li><span>The MSI build workflow exists but has never run, so an installer build is not yet proven in CI.</span></li><li><span>Backend tests cover core modules such as the API, backups, database, hardware detection and model download. The interface has a build check but no tests.</span></li></ul>
-<div class="gallery"><div class="ph"><strong>Screenshot needed</strong><span>Chat page</span></div><div class="ph"><strong>Screenshot needed</strong><span>Models or System page</span></div></div></div></section>
+<p class="fine">No application screenshots are published yet, as of 18 December 2026. They will be added once the app has a release to show.</p></div></section>
 <section class="section container">${sectionHead('Related work', 'JAE and Personal AI.')}<p>JAE and the <a class="text-link inline" href="{up}projects/jaethetech/personal-ai/">Personal AI</a> project on JaeTheTech are separate codebases with the same aim: a private AI assistant on your own PC. JAE uses Python, FastAPI, llama.cpp and React inside Tauri. Personal AI uses Node.js, Express and Ollama, as a Tauri app or a PWA. They are two approaches to one idea, not two finished products.</p></section>
 <section class="section container pt0">${links(ext(REPOS.jae, 'JAE repository', 'Source, README and changelog'), ext(REPOS.jae + '/actions', 'GitHub Actions', 'CI and health-check runs'), ext(REPOS.jae + '/releases', 'Releases', 'None published yet'), int('projects/jae/engineering/', 'Engineering', 'CI, health checks, MSI workflow'))}</section>
 ${back}`,
 },
 {
   file: 'projects/jae/engineering/index.html', section: 'projects', theme: 't-ae',
-  title: 'JAE engineering', desc: 'How JAE is checked and built: a CI workflow, an hourly health check that opens an issue on failure, and a Tauri MSI build workflow that has not run yet. Checked against the repository.',
+  title: 'JAE engineering', desc: 'How JAE is checked and built: a CI workflow, an hourly health check that opens an issue on failure, and a Tauri MSI build that has not run yet.',
   crumbs: [['Projects', 'projects/'], ['JAE', 'projects/jae/'], ['Engineering']],
   body: `${hero('JAE · Engineering', 'Checked <span class="c">delivery.</span>', 'Three GitHub Actions workflows and a set of PowerShell scripts. Each claim below was checked against the workflow files and run history on 15 October 2026.')}
 <section class="section container">${sectionHead('Pipeline', 'From change to release.', 'Solid boxes are working and proven by runs. The dashed boxes are configured but not yet proven.')}

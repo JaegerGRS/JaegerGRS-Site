@@ -1,12 +1,13 @@
 // Site-wide constants. Change external URLs and the release version here.
-export const VERSION = '0.3.0';
-export const DATE = '2026-10-15';
+export const VERSION = '0.4.0';
+export const DATE = '2026-12-18';
 export const SITE = 'https://jaegergrs.com';
 
-// Standalone sites. GREY is a self-hosted site at an open IP (no domain yet); swap it when one exists.
-export const GREY = 'http://94.0.68.77';
-export const SVART = 'https://svartsecurity.org';
-export const JTT = 'https://jaethetech.com';
+// The owner's network. jaegergrs.com is the professional hub and links to every site below.
+export const SVART = 'https://svartsecurity.org';   // Svart Security, the owner's security company
+export const JTT = 'https://jaethetech.com';         // JaeTheTech: tech and JaeTheTech gaming streams
+export const JTT_TWITCH = 'https://www.twitch.tv/jaethetechgaming';
+export const GREYSIGNAL = 'https://greysignal.uk';  // Grey Signal: extraction-shooter gaming channel and its own site
 export const YT = 'https://www.youtube.com/@Grey_Signal';
 export const TWITCH = 'https://www.twitch.tv/grey_signal';
 export const LI = 'https://www.linkedin.com/in/jaegergrs/';
@@ -15,6 +16,19 @@ export const FB = 'https://www.facebook.com/JaegerGRStratton';
 import { CONTACT_EMAIL, GITHUB as GH } from './facts.mjs';
 export const GITHUB = GH;
 export const MAIL = `mailto:${CONTACT_EMAIL}`;
+
+// Every profile or site that represents the owner. Used for Person.sameAs in the structured data.
+export const SAME_AS = [
+  'https://github.com/JaegerGRS',
+  'https://github.com/JaeTheTech',
+  'https://www.linkedin.com/in/jaegergrs',
+  'https://x.com/JaegerGRS',
+  JTT,
+  GREYSIGNAL,
+  JTT_TWITCH,
+  TWITCH,
+  YT,
+];
 
 export const NAV = [
   ['home', 'Home', ''],

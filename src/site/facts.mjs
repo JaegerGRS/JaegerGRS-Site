@@ -18,7 +18,7 @@ export const WORKSTATION = { cpu: 'AMD Ryzen 9 5950X', ram: '64 GB', gpu: 'NVIDI
 // Allowed values, defined on the Projects page status key.
 export const STATUS = {
   hardware: 'Active',
-  rigApi: 'Released',
+  rigApi: 'Early access',
   svart: 'In development',
   jae: 'Prototype',
   greySignal: 'Active',
@@ -28,6 +28,18 @@ export const STATUS = {
 };
 
 export const PROJECT_COUNT = 7; // entries in the Projects directory
+
+// The "Now" section on the home page. Edit this one object each month, then run npm run generate.
+// asOf is the date the list was last checked. state is a short label: Building, Next or Live.
+export const NOW = {
+  asOf: '2026-12-18',
+  label: 'December 2026',
+  items: [
+    { project: 'Svart AI', state: 'Building', href: 'projects/svart-security/', text: 'A private desktop AI. The model runs on your PC, and your Svart account sets monthly request and token limits. Public release is targeted for the end of February 2027.' },
+    { project: 'Svart Browser', state: 'Next', href: 'projects/svart-security/tools/', text: 'Follows Svart AI. Work starts in March 2027.' },
+    { project: 'This website', state: 'Live', href: 'changelog/', text: 'Version 0.4.0: a clearer hire summary, honest dated statuses and one set of visual styles.' },
+  ],
+};
 
 export const GITHUB = 'https://github.com/JaegerGRS';
 export const REPOS = {

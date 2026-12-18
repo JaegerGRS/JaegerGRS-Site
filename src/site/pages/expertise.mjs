@@ -9,7 +9,7 @@ const block = (kicker, title, inner, id = '') => `<section class="section contai
 export default [
 {
   file: 'expertise/index.html', section: 'expertise',
-  title: 'Expertise', desc: 'Skills organised by area, each linked to the project that demonstrates it: hardware and systems, Windows support, software development, and privacy, security and infrastructure.',
+  title: 'Expertise', desc: 'Skills by area, each linked to the project that shows it: hardware and systems, Windows support, software development, and privacy and security.',
   crumbs: [['Expertise']],
   body: `${hero('Capabilities', 'Skills, with <span class="gradient">evidence.</span>', 'Each area below links to the work that demonstrates it. There are no percentages or star ratings: judge the work, not a number I gave myself.')}
 <section class="section container"><h2 class="sr-only">Areas of expertise</h2><div class="grid g2">
@@ -28,10 +28,8 @@ ${table('Skills demonstrated in projects', ['Skill', 'Demonstrated in'], [
   row('PC hardware and Windows support', `${a('projects/hardware/', 'PC Hardware')}. No repair case studies are published yet.`),
   row('Security-minded engineering', `The ${a('projects/rig-api/#security', 'Rig API security review')}, which lists gaps as well as controls`),
 ])}
-<div class="grid g2 mt-icon">
-<div class="card reveal"><h3>Used in experimental projects</h3><p>Tauri desktop shells, local language and voice models through Ollama and XTTS, and FFmpeg rendering. They appear in ${a('projects/jae/', 'JAE')}, ${a('projects/jaethetech/personal-ai/', 'Personal AI')} and ${a('projects/story-ai/', 'YouTube AI Story')}, whose status pages say how far each has got.</p></div>
-<div class="card reveal"><h3>Currently learning</h3><p>Not published yet. I will list these only when I have confirmed them, rather than guess.</p></div>
-</div></section>
+<div class="card reveal mt-icon"><h3>Used in experimental projects</h3><p>Tauri desktop shells, local language and voice models through Ollama and XTTS, and FFmpeg rendering. They appear in ${a('projects/jae/', 'JAE')}, ${a('projects/jaethetech/personal-ai/', 'Personal AI')} and ${a('projects/story-ai/', 'YouTube AI Story')}, whose status pages say how far each has got.</p></div>
+</section>
 <section class="section muted"><div class="container"><div class="two"><div><p class="kicker">Approach</p><h2 class="title">Measure twice.<br>Change once.</h2></div>
 <div class="timeline"><div><b>01</b><h3>Understand the constraint</h3><p>What is failing, what actually matters, and what cannot be broken in the process?</p></div><div><b>02</b><h3>Make the smallest useful change</h3><p>Prefer clarity and maintainability over another layer of complexity.</p></div><div><b>03</b><h3>Verify it behaves</h3><p>Test the outcome, check what changed and document it for next time.</p></div></div></div></div></section>
 ${cta('Have a problem<br>that needs solving?', 'I am interested in IT support, PC assembly, troubleshooting and thoughtful development work.')}`,

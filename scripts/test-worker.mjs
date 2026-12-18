@@ -119,11 +119,11 @@ const check = (ok, label) => { console.log(ok ? 'OK  ' : 'FAIL', label); if (!ok
 const pages = ['/', '/projects/', '/projects/svart-security/', '/projects/svart-security/tools/', '/projects/grey-signal/', '/projects/grey-signal/build/', '/projects/grey-signal/channel/', '/projects/jaethetech/', '/projects/jaethetech/personal-ai/', '/projects/jae/', '/projects/jae/engineering/', '/projects/story-ai/', '/projects/story-ai/pipeline/', '/projects/rig-api/', '/projects/rig-api/install/', '/projects/rig-api/pricing/', '/projects/rig-api/what-you-get/', '/embed/rig-embed.js', '/embed/rig-embed.css', '/projects/hardware/', '/expertise/', '/expertise/hardware/', '/expertise/development/', '/about/', '/about/journey/', '/contact/', '/changelog/', '/robots.txt', '/sitemap.xml', '/assets/styles.css', '/assets/main.js', '/assets/boot.js', '/assets/rig.js', '/assets/contact.js', '/assets/inbox.js', '/assets/inbox.css', '/assets/favicon.svg'];
 for (const p of pages) check((await req(p)).status === 200, `200 ${p}`);
 check((await req('/inbox/')).status === 503, 'inbox fails closed until Cloudflare Access and storage are configured');
-check((await req('/assets/img/social-card.jpg')).headers.get('cache-control') === 'public, max-age=604800', 'images are cached for a week');
+check((await req('/assets/og/og-default.png')).headers.get('cache-control') === 'public, max-age=604800', 'images are cached for a week');
 check(/must-revalidate/.test((await req('/assets/main.js')).headers.get('cache-control') || ''), 'scripts revalidate');
 check((await req('/assets/fonts/manrope.woff2')).status === 200, 'self-hosted font is served');
 check(!/https?:\/\//.test((await req('/')).headers.get('content-security-policy') || ''), 'CSP allows no third-party hosts');
-check((await (await req('/')).text()).includes('assets/img/social-card.jpg'), 'pages point at the social card');
+check((await (await req('/')).text()).includes('assets/og/og-default.png'), 'pages point at the social card');
 
 for (const img of ['grey-signal-logo.webp', 'grey-signal-banner.webp', 'grey-signal-welcome.webp']) {
   const r = await req(`/assets/img/${img}`);
@@ -136,7 +136,7 @@ const home = await req('/');
 const csp = home.headers.get('content-security-policy') || '';
 check(csp.includes("script-src 'self'") && !csp.includes('unsafe-inline') && csp.includes("form-action 'self'") && csp.includes("frame-ancestors 'none'"), 'strict CSP on html');
 check(/\bno-transform\b/.test(home.headers.get('cache-control') || '') && /max-age=180/.test(home.headers.get('cache-control') || ''), 'html is marked no-transform and keeps its 3-minute cache');
-check(!/no-transform/.test((await req('/assets/main.js')).headers.get('cache-control') || '') && !/no-transform/.test((await req('/assets/img/social-card.jpg')).headers.get('cache-control') || ''), 'assets are not marked no-transform');
+check(!/no-transform/.test((await req('/assets/main.js')).headers.get('cache-control') || '') && !/no-transform/.test((await req('/assets/og/og-default.png')).headers.get('cache-control') || ''), 'assets are not marked no-transform');
 check(!/no-transform/.test((await req('/api/rig')).headers.get('cache-control') || '') && !/no-transform/.test((await req('/api/contact', { method: 'POST' })).headers.get('cache-control') || ''), 'API responses are not marked no-transform');
 check(home.headers.get('x-frame-options') === 'DENY' && home.headers.get('x-content-type-options') === 'nosniff', 'frame + sniff headers');
 check(!!home.headers.get('strict-transport-security') && home.headers.get('cross-origin-opener-policy') === 'same-origin', 'HSTS + COOP');
@@ -267,6 +267,7 @@ check(r.status === 401, 'private inbox only allows its configured owner identity
 r = await req(`/api/inbox/messages/${inboxMessage.id}/reply`, { method: 'POST', body: JSON.stringify({ body: 'Thanks for getting in touch. I will reply soon.' }), headers: { 'CF-Access-Jwt-Assertion': accessToken, 'Content-Type': 'application/json' } });
 check(r.status === 403, 'private inbox rejects state changes without a same-origin header');
 r = await req('/inbox/', { headers: { 'CF-Access-Jwt-Assertion': accessToken } });
+check(/noindex/.test(r.headers.get('x-robots-tag') || ''), 'inbox page is sent with X-Robots-Tag noindex');
 check(r.status === 200 && /\bno-store\b/.test(r.headers.get('cache-control') || '') && /\bno-transform\b/.test(r.headers.get('cache-control') || '') && (await r.text()).includes('Contact inbox'), 'authenticated private inbox page is not publicly cached and not transformed');
 r = await req(`/api/inbox/messages/${inboxMessage.id}/reply`, { method: 'POST', body: JSON.stringify({ body: 'Thanks for getting in touch. I will reply soon.' }), headers: { 'CF-Access-Jwt-Assertion': accessToken, 'Content-Type': 'application/json', Origin: 'https://jaegergrs.com' } });
 check(r.status === 200 && inboxDb.replies.size === 1 && sent.at(-1)?.to === good.email, 'owner can send and retain a reply from the private inbox');

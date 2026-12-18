@@ -10,9 +10,9 @@ Independent IT and development portfolio by Jaeger G.R. Stratton.
 
 ```
 public/                  Everything that is deployed (what visitors get)
-  index.html, 404.html, sitemap.xml, robots.txt
+  index.html, 404.html, sitemap.xml, robots.txt, site.webmanifest, favicon.ico, apple-touch-icon.png
   about/ projects/ expertise/ contact/ changelog/   generated pages
-  assets/                styles.css, main.js, boot.js, rig.js, contact.js, inbox.js, inbox.css, favicon, img/
+  assets/                styles.css, main.js, boot.js, rig.js, contact.js, inbox.js, inbox.css, favicon.svg, img/, og/ (social cards), icons/
   inbox/                 Private admin inbox page (Worker and Access protected)
   embed/                 rig-embed.js + rig-embed.css: the one-tag Rig API panel
 
@@ -22,9 +22,9 @@ src/
   guard.mjs              Durable Object: contact-form rate limits
   lib/                   contact/inbox/email handling, Access JWT verification, rig field whitelists, security headers, utilities
   site/                  Page generator (edit content here)
-    config.mjs           Version, date and every external URL (Svart, Grey Signal, JaeTheTech, socials)
+    config.mjs           Version, date and every external URL (Svart, JaeTheTech, Grey Signal channels, socials)
     components.mjs       Shared HTML: header, footer, SEO tags, helpers
-    build.mjs            Writes public/ pages and sitemap.xml
+    build.mjs            Writes public/ pages, sitemap.xml, robots.txt and site.webmanifest
     pages/               One file per page group: home, projects, svart-security,
                          grey-signal, jaethetech, jae, rig-api, hardware, expertise,
                          about, contact, changelog, not-found
@@ -34,7 +34,7 @@ agent/                   The PC side of the Rig API
   installer/             WXS source and build-msi.ps1: the per-user Windows installer (JaegerRigAgent-1.0.0.msi)
   rig-agent.mjs          Optional Node version of the agent, also syntax-checked in CI
 
-scripts/                 check-site.mjs, test-worker.mjs, dev.mjs, selfhost.ps1, notes-server.mjs
+scripts/                 check-site.mjs (incl. SEO rules), test-worker.mjs, make-brand-assets.ps1, dev.mjs, selfhost.ps1, notes-server.mjs
 .github/workflows/       CI checks, tray app build, optional Cloudflare deploy
 wrangler.toml            Worker, Durable Objects, D1 inbox, email and static assets config
 migrations/              D1 schema for contact inbox and inbound email
@@ -44,7 +44,7 @@ LICENSE                  All rights reserved
 
 Site map: `/`, `/projects/` (`svart-security/` + `tools/`, `grey-signal/` + `build/`, `channel/`, `jaethetech/` + `personal-ai/`, `jae/` + `engineering/`, `rig-api/` + `install/`, `pricing/`, `what-you-get/`, `hardware/`), `/expertise/` (`hardware/`, `development/`), `/about/` (`journey/`), `/contact/`, `/changelog/`. A project's sub pages live in the same `src/site/pages/<project>.mjs` file as its main page.
 
-Each project page links out to the standalone site it describes. Grey Signal is self-hosted at an open IP over HTTP for now; change `GREY` in `src/site/config.mjs` when it has a domain.
+Each project page links out to the standalone site it describes. Grey Signal links to its YouTube and Twitch channels and to greysignal.uk. The owner network (jaethetech.com, greysignal.uk, svartsecurity.org) appears in the "My sites" footer on every page. jaegergrs.com is the canonical Person in the structured data, so the other sites link back here. Do not link a raw IP address. The homepage "Now" list is the `NOW` object in `src/site/facts.mjs`.
 
 ## Editing
 
@@ -68,6 +68,8 @@ Do not hand-edit the generated `.html` files; commit them together with the sour
 - **Shared blocks:** use the helpers in `src/site/components.mjs` (`hero`, `facts`, `steps`, `faq`, `more`, `backTo`, `cta`, `img`) instead of writing the HTML by hand.
 - **New page:** add it to a file in `src/site/pages/`, import that file in `src/site/build.mjs` if it is new, add the URL to the list in `scripts/test-worker.mjs`, then run `npm run verify`.
 - **Security:** no inline styles or scripts and no third-party hosts; the Content Security Policy in `src/lib/security.mjs` blocks them and a test fails if one is added.
+- **SEO:** `src/site/components.mjs` builds the title, description, canonical, Open Graph, Twitter, icon and JSON-LD tags for every page. Titles must be 60 characters or fewer and descriptions 155 or fewer; the build fails otherwise. `npm run check` enforces the rest (see `scripts/check-site.mjs`).
+- **Brand images:** `powershell -ExecutionPolicy Bypass -File scripts/make-brand-assets.ps1` regenerates the social cards (`public/assets/og/`), the Apple touch icon, the manifest icons and `favicon.ico`.
 - Formatting rules are in `.editorconfig` (UTF-8, LF, two-space indent).
 
 ## Deploy to Cloudflare

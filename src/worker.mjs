@@ -106,6 +106,7 @@ async function handle(request, env, ctx) {
       const protectedPage = secure(page, { html: true });
       const headers = new Headers(protectedPage.headers);
       headers.set('Cache-Control', 'no-store, no-transform');
+      headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
       return new Response(protectedPage.body, { status: protectedPage.status, statusText: protectedPage.statusText, headers });
     }
 
