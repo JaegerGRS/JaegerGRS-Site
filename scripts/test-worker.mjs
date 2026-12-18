@@ -146,6 +146,11 @@ const www = await req('/projects/', { host: 'www.jaegergrs.com' });
 check(www.status === 308 && www.headers.get('location') === 'https://jaegergrs.com/projects/', 'www redirects to apex');
 const legacy = await req('/changelog.html');
 check(legacy.status === 308 && legacy.headers.get('location') === 'https://jaegergrs.com/changelog/', '/changelog.html redirects');
+for (const [oldImg, newImg] of [['/assets/img/social-card.jpg', '/assets/og/og-default.png'], ['/assets/img/social-rig-api.jpg', '/assets/og/og-rig-api.png']]) {
+  const r = await req(oldImg);
+  check(r.status === 308 && r.headers.get('location') === `https://jaegergrs.com${newImg}`, `old share image ${oldImg} redirects to ${newImg}`);
+  check(existsSync(join(dist, newImg)), `redirect target ${newImg} exists`);
+}
 const sec = await req('/.well-known/security.txt');
 check(sec.status === 200 && (await sec.text()).includes('Contact:'), 'security.txt served');
 

@@ -91,7 +91,7 @@ ${backTo('projects/rig-api/', 'Rig API case study')}`,
 },
 {
   file: 'projects/rig-api/pricing/index.html', section: 'projects', theme: 't-rig',
-  title: 'Rig API early access', desc: 'Rig API early access: sold per site, by enquiry only. No prices are set yet, and there is no checkout or subscription. Enquire to ask about a site.',
+  title: 'Rig API pricing and early access', desc: 'Rig API early access: sold per site, by enquiry only. No prices are set yet, and there is no checkout or subscription. Enquire to ask about a site.',
   crumbs: [['Projects', 'projects/'], ['Rig API', 'projects/rig-api/'], ['Pricing']],
   body: `${hero('Rig API · Early access', 'Enquire, <span class="gradient">no prices yet.</span>', 'The hosted Rig API is sold per site. No prices are set and there is no checkout. Enquire, and I will reply with what is available and what it would cost.')}
 <section class="section container"><div class="note">The Rig API is first a portfolio project. Read the <a class="text-link inline" href="{up}projects/rig-api/">case study</a> and the <a class="text-link inline" href="{up}projects/rig-api/install/">install guide</a> before you enquire.</div></section>

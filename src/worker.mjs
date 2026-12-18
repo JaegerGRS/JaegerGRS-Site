@@ -11,6 +11,9 @@ export { Guard } from './guard.mjs';
 const REDIRECTS = new Map([
   ['/index.html', '/'],
   ['/changelog.html', '/changelog/'],
+  // Old share images (v0.3): keep links and image-search results working after the switch to /assets/og/
+  ['/assets/img/social-card.jpg', '/assets/og/og-default.png'],
+  ['/assets/img/social-rig-api.jpg', '/assets/og/og-rig-api.png'],
 ]);
 
 const hub = (env) => env.RIG_HUB.get(env.RIG_HUB.idFromName('main'));
