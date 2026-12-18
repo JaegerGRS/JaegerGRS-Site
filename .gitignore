@@ -13,3 +13,8 @@ agent/dist/
 notes/
 
 YouTube AI Story/
+
+# Personal documents: never commit
+*CV*.docx
+*CV*.pdf
+*[Rr]esume*

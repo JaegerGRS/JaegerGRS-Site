@@ -37,6 +37,6 @@ Nothing below was changed, and none of it was replaced with a guess.
 
 ## Other open content items
 
-- CV: set `CV` in `facts.mjs` and add a download link once a verified CV is supplied. A draft file, `Jaeger_Stratton_CV_2026_Revised.docx`, is in the repository root but has not been published or checked.
+- CV: set `CV` in `facts.mjs` and add a download link once a verified CV is supplied. A draft CV is kept on the PC only, outside git (CV files are git-ignored). It has not been published or checked.
 - Professional email: the public direct-email address remains the current Gmail address. `contact@jaegergrs.com` is planned as the private Cloudflare Email Routing address for the site inbox, but is not enabled or published until sender setup, Access and DNS/MX configuration are complete.
 - The Grey Signal link is still plain HTTP; see `docs/GREY-SIGNAL-HTTPS-MIGRATION.md`.
