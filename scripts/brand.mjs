@@ -20,7 +20,7 @@ export const MARKS = {
   // The person: a solid J with the same slanted cuts as the bolt.
   jaegergrs: { tile: 'url(#g)', defs: VIOLET, art: '<path fill="#0a0a0b" d="M23 11H47V38A16.5 16.5 0 0 1 14 38V35.5L25 31V38A5.5 5.5 0 0 0 36 38V21H18.5Z"/>' },
   // The tech site: the old bolt, redrawn so it is also a J.
-  jaethetech: { tile: '#141418', defs: VIOLET, art: '<path fill="url(#g)" d="M27 7H52L44.5 27H54L38 50C35 54.5 31 57 25.5 57 17 57 11 51 11 43L22 39C22 43 23.5 45.5 26 45.5 27.5 45.5 28.8 44.8 29.8 43.3L36 34H26L33 17H22.5Z"/>' },
+  jaethetech: { tile: '#141418', defs: VIOLET, art: '<path fill="url(#g)" d="M32 5H53L45 27H55L33 59L36 38C35 47 31 53 22 53 14 53 9 48 9 40H19C19 43 20.5 44.5 22.5 44.5 25.5 44.5 26.7 42 27.3 38.5Z"/>' },
   // Svart Security: the layered diamond it always had, cut so the three layers read as an S.
   svart: { tile: '#0d0d14', defs: INDIGO, art: '<path fill="url(#g)" d="M32 8.8 46.4 23.2H27.2L23.2 27.2H50.4L55.2 32 32 55.2 17.6 40.8H36.8L40.8 36.8H13.6L8.8 32Z"/>' },
   // Grey Signal: the GS and signal arcs from the channel badge, flat, so they stay clear at 16 pixels.
