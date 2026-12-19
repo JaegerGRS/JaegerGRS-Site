@@ -1,8 +1,28 @@
-import { SITE, SVART, JTT, LI, XJ, FB, SAME_AS } from '../config.mjs';
-import { PROFILE as P, STATUS as S, PROJECT_COUNT, REPOS, GITHUB, NOW } from '../facts.mjs';
-import { ext, int, links, sectionHead, cta, ldJson } from '../components.mjs';
+import { SITE, SVART, JTT, GREYSIGNAL, SAME_AS } from '../config.mjs';
+import { PROFILE as P, REPOS, GITHUB, NOW } from '../facts.mjs';
+import { img, ldJson } from '../components.mjs';
 
-const nowList = NOW.items.map(i => `<li><span class="tag">${i.state}</span><div><h3 class="now-title"><a href="{up}${i.href}">${i.project}</a></h3><p>${i.text}</p></div></li>`).join('');
+// The year panel: five real steps, each styled like its own time. Radio buttons, so it works without scripts.
+// main.js plays through the years once on load, unless the visitor prefers reduced motion.
+const YEARS = [
+  [P.interestSince, 'y13', `<p class="y-title">Introduced to tech</p><p>My first real introduction to technology. I've been interested ever since.</p>`],
+  [P.firstWebsites, 'y14', `<p class="y-title">Welcome to my web site!!</p><p>I started building websites at school, and making YouTube videos on the side.</p><p class="y-foot">Best viewed in Internet Explorer</p>`],
+  ['2015', 'y15', `<p class="y-title">notes.txt</p><p>Reading, testing, taking things in. How hardware, software and networks fit together.</p>`],
+  [P.pcBuildingSince, 'y16', `<p class="y-title">MY OWN PC</p><p>Then I started building them. Assembly, upgrades, Windows, and finding out what was broken.</p>`],
+  ['2026', 'y26', `<p class="y-title">Still at it.</p><p>A security company, a tactical gaming channel, a tech site, and software that lets a website show a live PC.</p>`],
+];
+const yearPanel = `<fieldset class="years" data-years>
+<legend>Pick a year and watch me grow up</legend>
+${YEARS.map(([y, c], i) => `<input class="sr-only" type="radio" name="year" id="${c}"${i === YEARS.length - 1 ? ' checked' : ''}>`).join('')}
+<div class="year-tabs">${YEARS.map(([y, c]) => `<label for="${c}">${y}</label>`).join('')}</div>
+<div class="year-screens">${YEARS.map(([, c, html]) => `<div class="screen ${c}">${html}</div>`).join('')}</div>
+<p class="fine">Each one is dressed for its year. They're not real screenshots, which is probably for the best.</p>
+</fieldset>`;
+
+const work = (title, href, text, picture, live) => `<article class="work">
+<a class="work-pic" href="{up}${href}" tabindex="-1" aria-hidden="true">${picture}</a>
+<div><h3><a href="{up}${href}">${title}</a></h3>${text}${live ? `<p class="work-links"><a href="{up}${href}">How I built it</a><a href="${live[0]}">${live[1]}</a></p>` : `<p class="work-links"><a href="{up}${href}">How I built it</a></p>`}</div>
+</article>`;
 
 export default [
 {
@@ -10,68 +30,60 @@ export default [
   title: 'Jaeger Stratton | IT Technician, PC Hardware & Developer',
   desc: 'Jaeger Stratton IT portfolio: PC building, Windows troubleshooting, software development and privacy-focused projects. Open to remote and hybrid roles.',
   schema: ldJson({ '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Person', '@id': `${SITE}/#person`, name: 'Jaeger Stratton', alternateName: 'JaegerGRS', url: `${SITE}/`, jobTitle: 'IT Technician and Developer', description: 'UK-based IT technician, PC builder and independent developer.', knowsAbout: ['PC building', 'Hardware troubleshooting', 'Windows installation', 'Web development', 'Technical support'], address: { '@type': 'PostalAddress', addressCountry: 'GB' }, sameAs: SAME_AS },
+    { '@type': 'Person', '@id': `${SITE}/#person`, name: 'Jaeger Stratton', alternateName: 'JaegerGRS', url: `${SITE}/`, jobTitle: 'IT Technician and Developer', description: 'UK-based IT technician, PC builder and independent developer.', knowsAbout: ['PC building', 'Hardware troubleshooting', 'Windows installation', 'Web development', 'Technical support', 'Cloudflare Workers', 'Privacy software'], address: { '@type': 'PostalAddress', addressCountry: 'GB' }, sameAs: SAME_AS },
     { '@type': 'Organization', '@id': 'https://svartsecurity.org/#organization', name: 'Svart Security', url: SVART, founder: { '@id': `${SITE}/#person` } },
   ] }),
   body: `
 <section class="container hero">
-<div><p class="eyebrow">IT technician · PC hardware · Developer</p>
-<h1>Hi, I'm ${P.name}.<br><span class="gradient">I build PCs, fix what breaks and write software.</span></h1>
-<p class="lead">I work hands-on with PC assembly, Windows support and fault-finding, and I build independent software: self-hosted services, websites and privacy-focused tools.</p>
-<div class="actions"><a class="btn primary" href="{up}projects/">Explore my work</a><a class="btn secondary" href="{up}projects/hardware/">Hardware case study</a></div>
-<p class="avail"><span class="status-dot"></span>Based in the ${P.location} · open to remote and hybrid roles</p>
-<div class="hero-stats"><span><b>${P.pcBuildingSince}</b><small>PC building since</small></span><span><b>${P.interestSince}</b><small>Interested in IT since</small></span><span><b>${PROJECT_COUNT}</b><small>Independent projects</small></span></div></div>
-<aside class="hire" aria-labelledby="hire-title">
-<h2 id="hire-title">Hire summary</h2>
-<dl class="hire-list">
-<div><dt>Roles</dt><dd>IT technician, PC hardware and software developer</dd></div>
-<div><dt>Location</dt><dd>United Kingdom, remote or hybrid</dd></div>
-<div><dt>Evidence</dt><dd>Case studies, live work and source code you can check</dd></div>
-</dl>
-<ul class="hire-links">
-<li><a href="{up}projects/hardware/">PC hardware case study <span aria-hidden="true">→</span></a></li>
-<li><a href="{up}projects/rig-api/">Rig API, with a live PC panel <span aria-hidden="true">→</span></a></li>
-<li><a href="{up}projects/svart-security/">Svart Security, privacy software <span aria-hidden="true">→</span></a></li>
-<li><a href="${REPOS.jae}" target="_blank" rel="noopener noreferrer">JAE source on GitHub <span aria-hidden="true">↗</span></a></li>
-</ul>
-</aside>
-</section>
-
-<section class="section container">
-${sectionHead('Expertise', 'What I can do.', 'Practical skills, each backed by a project you can read about.')}
-<div class="grid g3">
-<a class="card t-hw reveal" href="{up}expertise/hardware/"><span class="icon">▣</span><h3>Hardware &amp; Windows</h3><p>Choosing components, building PCs, installing and configuring Windows, cooling, and tracking down faults methodically.</p><span class="go">Hardware expertise →</span></a>
-<a class="card t-jae reveal" href="{up}expertise/development/"><span class="icon">⌘</span><h3>Web &amp; software</h3><p>Responsive websites, Node.js tools, desktop apps with Tauri and Cloudflare hosting, built without heavy frameworks.</p><span class="go">Development expertise →</span></a>
-<a class="card t-svart reveal" href="{up}projects/svart-security/"><span class="icon">⛨</span><h3>Privacy-minded software</h3><p>Tools designed around keeping data on the device. Svart AI is in development, with public release targeted for the end of February 2027.</p><span class="go">See Svart Security →</span></a>
-</div></section>
-
-<section class="section muted"><div class="container">
-${sectionHead('Featured projects', 'Selected technical work.', 'Ordered by how directly they show IT and engineering skills. Statuses follow the key on the projects page.')}
-<div class="grid g3">
-<a class="card t-hw reveal" href="{up}projects/hardware/"><div class="card-top"><span class="tag">${S.hardware}</span></div><h3>PC hardware &amp; diagnostics</h3><p class="meta">Category: Hardware · Role: builder and troubleshooter</p><p>Assembly, upgrades, Windows setup and methodical fault-finding, since ${P.pcBuildingSince}.</p><div class="chips"><span>Assembly</span><span>Windows</span><span>Diagnostics</span></div><span class="go">Case study →</span></a>
-<a class="card t-rig reveal" href="{up}projects/rig-api/"><div class="card-top"><span class="tag">${S.rigApi}</span></div><h3>Rig API</h3><p class="meta">Category: Systems · Role: designed and built it</p><p>Live PC specs and load for a website, from a tray app through a Cloudflare Worker to an embeddable panel.</p><div class="chips"><span>C#</span><span>Cloudflare Workers</span><span>Durable Objects</span></div><span class="go">Case study →</span></a>
-<a class="card t-svart reveal" href="{up}projects/svart-security/"><div class="card-top"><span class="tag">${S.svart}</span></div><h3>Svart Security</h3><p class="meta">Category: Privacy · Role: solo developer</p><p>A set of privacy tools. Svart AI is in development; the website is live and no tool is released yet.</p><div class="chips"><span>10 tools planned</span></div><span class="go">Case study →</span></a>
-<a class="card t-ae reveal" href="{up}projects/jae/"><div class="card-top"><span class="tag">${S.jae}</span></div><h3>JAE</h3><p class="meta">Category: AI · Role: developer</p><p>A local-first desktop AI app made with Tauri. Source is on GitHub.</p><div class="chips"><span>Tauri</span><span>Local AI</span><span>MSI workflow</span></div><span class="go">Case study →</span></a>
-<a class="card t-grey reveal" href="{up}projects/grey-signal/"><div class="card-top"><span class="tag">${S.greySignal}</span></div><h3>Grey Signal</h3><p class="meta">Category: Website &amp; infrastructure · Role: built the site, app and rig page</p><p>The engineering behind a gaming channel: a self-hosted web app, a Windows app and a live rig page.</p><div class="chips"><span>C#</span><span>Node</span><span>Live telemetry</span></div><span class="go">Case study →</span></a>
+<div>
+<h1>I'm ${P.name}. I got into tech in ${P.interestSince} and never grew out of it.</h1>
+<p class="lead">I build PCs, fix what breaks and write software. I'm an IT technician and developer in the ${P.location}, looking for remote or hybrid work.</p>
+<div class="actions"><a class="btn primary" href="{up}contact/">Get in touch</a><a class="btn secondary" href="{up}projects/">See what I've made</a></div>
 </div>
-<p class="fine"><a class="text-link inline" href="{up}projects/">See the full directory, including JaeTheTech and YouTube AI Story →</a></p>
-</div></section>
-
-<section class="section container">
-${sectionHead('Now', `What I am building, ${NOW.label}.`, `Checked ${NOW.asOf.split('-').reverse().join('/')}. Updated monthly, so dates matter.`)}
-<ul class="now">${nowList}</ul>
+${yearPanel}
 </section>
 
-<section class="section container">
-${sectionHead('Evidence', 'Where to check the work.', 'Things you can open and test rather than take my word for.')}
-${links(ext(REPOS.jae, 'JAE source', 'Code, CI workflows and MSI build on GitHub'), ext(GITHUB, 'GitHub profile', 'Repositories'), ext(JTT, 'JaeTheTech', 'My tech and gaming site'), int('projects/rig-api/#live', 'Live specs panel', 'The Rig API running on this site'), int('changelog/', 'Changelog', 'How this site has changed, release by release'))}
-<p class="fine">This site is generated static pages plus a Cloudflare Worker, with automated checks for links, page structure, security headers and the API.</p></section>
+<section class="section container" aria-labelledby="work-title">
+<h2 class="title" id="work-title">Things I've made</h2>
+<div class="works">
+${work('Rig API', 'projects/rig-api/', `<p>A small Windows app that lets your website show your PC, live: the parts, the load, the temperatures. I wrote the app, the service behind it and the panel you can embed.</p>`, img('rig-live-online.webp', '', 1010, 388))}
+${work('Grey Signal', 'projects/grey-signal/', `<p>My tactical gaming channel. The character on the home page sleeps until I go live, then reacts to how the game is going.</p>`, img('gs-home-2026.webp', '', 1200, 750), [GREYSIGNAL, 'Visit greysignal.uk'])}
+${work('JaeTheTech', 'projects/jaethetech/', `<p>PC help in plain English, for when a machine won't start, runs badly or needs an upgrade. Plus live gaming.</p>`, img('jtt-home-2026.webp', '', 1200, 750), [JTT, 'Visit jaethetech.com'])}
+</div>
+<div class="also">
+<h3>Also on the bench</h3>
+<ul>
+<li><a href="{up}projects/svart-security/">Svart Security</a> is my company. It makes privacy software, and Svart AI comes first.</li>
+<li><a href="{up}projects/jae/">JAE</a> is a desktop AI app that runs on your own machine. The <a href="${REPOS.jae}" target="_blank" rel="noopener noreferrer">source is on GitHub</a>.</li>
+<li><a href="{up}projects/hardware/">PC hardware</a> is where it all started: building, upgrading and fault-finding since ${P.pcBuildingSince}.</li>
+<li><a href="{up}projects/story-ai/">YouTube AI Story</a> turns a written idea into a finished video.</li>
+</ul>
+<p><a class="text-link inline" href="{up}projects/">All my projects, with their current status</a></p>
+</div>
+</section>
 
-<section class="section muted"><div class="container"><div class="feature">
-<div><p class="kicker">Background</p><h2 class="title">Learn by building.<br>Improve by testing.</h2><p class="lead lead-sm mt-icon">I started with PC builds and tutorials, then taught myself to diagnose faults, work with Windows and systems, and write code. My experience comes from independent study and self-directed projects, not formal employment.</p><div class="actions"><a class="btn secondary" href="{up}about/">Read my story</a><a class="btn secondary" href="{up}about/journey/">Timeline</a></div></div>
-<dl class="facts-list"><div><dt>Interested in IT</dt><dd>Since around ${P.interestSince}</dd></div><div><dt>Building PCs</dt><dd>Since ${P.pcBuildingSince}</dd></div><div><dt>Learning route</dt><dd>Self-taught, project-based</dd></div><div><dt>Based</dt><dd>${P.location}</dd></div></dl>
-</div></div></section>
+<section class="section muted" aria-labelledby="help-title"><div class="container">
+<h2 class="title" id="help-title">What I can help with</h2>
+<dl class="helps">
+<div><dt><a href="{up}expertise/hardware/">PCs and Windows</a></dt><dd>Choosing parts that work together, building, upgrading, clean Windows installs, cooling, and working out why something keeps going wrong.</dd></div>
+<div><dt><a href="{up}expertise/development/">Websites and software</a></dt><dd>Quick, hand-written websites, desktop apps and the services behind them. Mostly JavaScript, Node.js, C# and Cloudflare, without heavy frameworks.</dd></div>
+<div><dt><a href="{up}projects/svart-security/">Privacy</a></dt><dd>Software that keeps your data on your own device wherever it can.</dd></div>
+</dl>
+</div></section>
 
-${cta('Have a role or project<br>in mind?', "I'm open to IT technician, PC assembly and technical support roles, ideally remote or hybrid, and relevant development projects.")}`,
+<section class="section container" aria-labelledby="now-title">
+<h2 class="title" id="now-title">What I'm working on in ${NOW.label}</h2>
+<ul class="now">${NOW.items.map(i => `<li><h3 class="now-title"><a href="{up}${i.href}">${i.project}</a></h3><p><strong>${i.state}.</strong> ${i.text}</p></li>`).join('')}</ul>
+</section>
+
+<section class="section muted" aria-labelledby="hire-title"><div class="container two">
+<h2 class="title" id="hire-title">If you're hiring</h2>
+<div class="prose">
+<p>I'm looking for IT technician, PC assembly or technical support work, and development projects that fit. Remote or hybrid, in the UK or further away.</p>
+<p>I'm self-taught. My experience comes from my own study and projects, not formal employment, so I'd rather show you than tell you. Everything here can be opened, tested or read, including <a class="text-link inline" href="${GITHUB}" target="_blank" rel="noopener noreferrer">my code on GitHub</a>.</p>
+<p>I'm also autistic, and I work best with clear, written tasks. <a class="text-link inline" href="{up}about/">More about me and how I work</a>.</p>
+<div class="actions"><a class="btn primary" href="{up}contact/">Write to me</a></div>
+</div>
+</div></section>`,
 },
 ];

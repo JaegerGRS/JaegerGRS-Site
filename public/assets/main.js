@@ -17,16 +17,24 @@
     const n=new Date().getFullYear()-Number(el.getAttribute('data-years-since'));
     if(n>0)el.textContent=n;
   });
-  const items=document.querySelectorAll('.reveal');
-  const showAll=()=>items.forEach(i=>i.classList.add('in'));
-  if('IntersectionObserver' in window){
-    const io=new IntersectionObserver(es=>es.forEach(e=>{
-      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
-    }),{threshold:.12});
-    items.forEach(i=>io.observe(i));
-    setTimeout(showAll,2500);
-  }else{
-    showAll();
+  // Scroll bar along the top of the page.
+  const bar=document.createElement('div');
+  bar.className='scroll-bar';bar.setAttribute('aria-hidden','true');
+  document.body.prepend(bar);
+  let queued=false;
+  const draw=()=>{queued=false;const room=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(room>0?Math.min(1,scrollY/room):0)+')';};
+  const queue=()=>{if(!queued){queued=true;requestAnimationFrame(draw);}};
+  addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);draw();
+  // Home page: play through the years once, then leave the choice to the visitor.
+  const years=document.querySelector('[data-years]');
+  if(years&&matchMedia('(prefers-reduced-motion: no-preference)').matches&&document.visibilityState==='visible'){
+    const radios=[...years.querySelectorAll('input')];
+    let i=0;
+    const step=()=>{radios[i].checked=true;i++;if(i>=radios.length)stop();};
+    const timer=setInterval(step,1100);
+    const stop=()=>clearInterval(timer);
+    ['pointerdown','keydown','focusin'].forEach(t=>years.addEventListener(t,stop,{once:true}));
+    step();
   }
 })();
 

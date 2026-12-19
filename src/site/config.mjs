@@ -1,6 +1,6 @@
 // Site-wide constants. Change external URLs and the release version here.
-export const VERSION = '0.4.0';
-export const DATE = '2026-12-18';
+export const VERSION = '0.5.0';
+export const DATE = '2026-12-19';
 export const SITE = 'https://jaegergrs.com';
 
 // The owner's network. jaegergrs.com is the professional hub and links to every site below.
@@ -8,7 +8,7 @@ export const SVART = 'https://svartsecurity.org';   // Svart Security, the owner
 export const JTT = 'https://jaethetech.com';         // JaeTheTech: tech and JaeTheTech gaming streams
 export const JTT_TWITCH = 'https://www.twitch.tv/jaethetechgaming';
 export const GREYSIGNAL = 'https://greysignal.uk';  // Grey Signal: extraction-shooter gaming channel and its own site
-export const YT = 'https://www.youtube.com/@Grey_Signal';
+export const YT = 'https://www.youtube.com/@GreySignalYT';
 export const TWITCH = 'https://www.twitch.tv/grey_signal';
 export const LI = 'https://www.linkedin.com/in/jaegergrs/';
 export const XJ = 'https://x.com/JaegerGRS';

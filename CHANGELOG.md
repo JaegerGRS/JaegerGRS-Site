@@ -2,6 +2,27 @@
 
 All dates reflect work that actually shipped or was prepared as a release. No fabricated earlier commits.
 
+## [0.5.0] - 2026-12-19
+
+### Added
+
+- Year panel on the home page (2013, 2014, 2015, 2016, 2026), built with radio buttons so it works without scripts.
+- `scripts/brand.mjs`: one generator for the logos, icons and share images of all four sites. It replaces `make-brand-assets.ps1`.
+- Scroll progress bar, and cross-page view transitions that respect reduced motion.
+- Project icons.
+
+### Changed
+
+- New look in the JaeTheTech palette, with Palatino headings. House rules for copy live in `houseStyle` in `components.mjs`.
+- Copy rewritten in the first person across the home, about, projects and case-study pages.
+- Home links use `/` rather than `index.html`.
+- Grey Signal, JaeTheTech and Personal AI pages brought up to date.
+
+### Fixed
+
+- Grey Signal YouTube links use @GreySignalYT.
+- security.txt lists contact@jaegergrs.com.
+
 ## Unreleased
 
 - Security/Cloudflare: HTML responses now send `Cache-Control: public, max-age=180, no-transform` (the private inbox page sends `no-store, no-transform`). Cloudflare Bot Fight Mode on the Free plan injects a JavaScript Detections script into HTML, which the strict `script-src 'self'` CSP blocked. `no-transform` stops that injection. The CSP is unchanged, `unsafe-inline` is not added, and assets and API responses are unchanged. Tests cover this in `scripts/test-worker.mjs`. Deploy with `npm run deploy` after approval. Rollback: revert the commit that added `no-transform` in `src/lib/security.mjs` and `src/worker.mjs`, then run `npm run deploy`. No dashboard setting needs changing either way. Verify after deploy: the CSP console error is gone, and HTML responses carry `no-transform`.

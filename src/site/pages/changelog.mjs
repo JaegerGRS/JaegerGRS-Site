@@ -9,7 +9,28 @@ const group = (name, items) => items && items.length
   ? `<h3 class="rel-cat"><span class="tag">${name}</span></h3><ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>` : '';
 const release = (version, iso, shown, title, summary, cats, kind) => `<article class="release reveal" aria-labelledby="r-${version.replace(/\./g, '-')}"><div><span class="version">v${version}</span><time class="release-date" datetime="${iso}">${shown}</time><span class="rel-kind">${kind}</span></div><div><h2 id="r-${version.replace(/\./g, '-')}">${title}</h2><p>${summary}</p>${ORDER.map(n => group(n, cats[n])).join('')}</div></article>`;
 
-const v040 = release(VERSION, '2026-12-18', '18 December 2026', 'Hire summary, Now section and visual system',
+const v050 = release(VERSION, '2026-12-19', '19 December 2026', 'A new look, in my own words',
+  'I redrew the site so it looks and sounds like me. The story since 2013 comes first, the colours match JaeTheTech, and every page was rewritten in plain words.', {
+  Features: [
+    'A year panel on the home page. Pick 2013, 2014, 2015, 2016 or 2026 and it dresses up as a website from that year.',
+    'New logos for this site, JaeTheTech, Grey Signal and Svart Security, and an icon for every project.',
+    'A progress bar along the top as you scroll, and smoother changes between pages.',
+  ],
+  Improvements: [
+    'Projects on the home page have real, current screenshots and links to the live sites.',
+    'Clean addresses: home links no longer show index.html.',
+    'The Grey Signal, JaeTheTech and Personal AI pages describe how things are now, including the move to HTTPS.',
+    'New share images for social media, and lighter icon files.',
+  ],
+  Fixes: [
+    'Links to the Grey Signal YouTube channel use its new address.',
+  ],
+  Security: [
+    'security.txt now lists contact@jaegergrs.com.',
+  ],
+}, 'Feature release');
+
+const v040 = release('0.4.0', '2026-12-18', '18 December 2026', 'Hire summary, Now section and visual system',
   'A redesign pass on the home and project pages. The site now opens with a hire summary, shows what is being built this month, and uses one set of visual styles. Statuses that describe the present are dated.', {
   Features: [
     'Home page hire summary above the fold: IT technician, PC hardware and developer; UK, remote or hybrid; with links to the evidence.',
@@ -87,7 +108,7 @@ export default [
   body: `${hero('Maintenance log', 'Changelog<span class="accent">.</span>', 'A public record of what changed and when. Dates are the real release dates, and nothing is backdated.')}
 <section class="section container">
 <p class="fine">Current version: v${VERSION}. Changes are grouped as Features, Improvements, Fixes, Security and Documentation.</p>
-${v040}
+${v050}${v040}
 ${v030}
 ${v020}
 ${v010}

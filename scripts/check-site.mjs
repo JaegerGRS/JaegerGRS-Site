@@ -19,7 +19,7 @@ const titles = new Map();
 const SAME_AS = [
   'https://github.com/JaegerGRS', 'https://github.com/JaeTheTech', 'https://www.linkedin.com/in/jaegergrs',
   'https://x.com/JaegerGRS', 'https://jaethetech.com', 'https://greysignal.uk',
-  'https://www.twitch.tv/jaethetechgaming', 'https://www.twitch.tv/grey_signal', 'https://www.youtube.com/@Grey_Signal',
+  'https://www.twitch.tv/jaethetechgaming', 'https://www.twitch.tv/grey_signal', 'https://www.youtube.com/@GreySignalYT',
 ];
 const NETWORK = ['https://jaethetech.com', 'https://greysignal.uk', 'https://svartsecurity.org'];
 const PROJECT_MAIN = { 'projects/svart-security/index.html': 'https://svartsecurity.org', 'projects/grey-signal/index.html': 'https://greysignal.uk', 'projects/jaethetech/index.html': 'https://jaethetech.com', 'projects/jae/index.html': null, 'projects/story-ai/index.html': null, 'projects/hardware/index.html': null, 'projects/rig-api/index.html': null };
@@ -195,7 +195,9 @@ for (const name of readdirSync(join(root, 'assets', 'og'))) {
 // Content the redesign must keep: the hire summary, the Now list, the Svart AI dates and the JaeTheTech link.
 const pageText = rel => readFileSync(join(root, rel), 'utf8');
 const homePage = pageText('index.html');
-if (!/class="hire"/.test(homePage) || (homePage.match(/<li><span class="tag">/g) || []).length !== 3) fail('index.html: hire summary or Now list (3 items) missing');
+if (!/id="hire-title"/.test(homePage) || (homePage.match(/<h3 class="now-title">/g) || []).length !== 3) fail('index.html: hiring section or Now list (3 items) missing');
+if (!/data-years/.test(homePage) || (homePage.match(/type="radio" name="year"/g) || []).length !== 5) fail('index.html: the year panel needs five years');
+if (/[→↗]/.test(homePage)) fail('index.html: arrow characters in the text');
 if (!homePage.includes('href="https://jaethetech.com"')) fail('index.html: JaeTheTech link missing');
 const svartPage = pageText('projects/svart-security/index.html');
 if (!svartPage.includes('https://svartsecurity.org') || !svartPage.includes('end of February 2027') || !svartPage.includes('March 2027')) fail('svart-security: Svart AI or Svart Browser dates missing');

@@ -7,7 +7,7 @@ export const PROFILE = {
   jobTitle: 'IT Technician and Independent Developer',
   location: 'United Kingdom',
   availability: 'Open to remote, hybrid and international IT opportunities',
-  interestSince: '2013', // unverified: interest in IT, not paid employment
+  interestSince: '2013', // confirmed by the owner 2026-12-19: in tech since 2013 (interest, not paid employment)
   firstWebsites: '2014', // unverified
   pcBuildingSince: '2016', // unverified: year of first own PC and first builds
 };
@@ -32,12 +32,12 @@ export const PROJECT_COUNT = 7; // entries in the Projects directory
 // The "Now" section on the home page. Edit this one object each month, then run npm run generate.
 // asOf is the date the list was last checked. state is a short label: Building, Next or Live.
 export const NOW = {
-  asOf: '2026-12-18',
+  asOf: '2026-12-19',
   label: 'December 2026',
   items: [
     { project: 'Svart AI', state: 'Building', href: 'projects/svart-security/', text: 'A private desktop AI. The model runs on your PC, and your Svart account sets monthly request and token limits. Public release is targeted for the end of February 2027.' },
     { project: 'Svart Browser', state: 'Next', href: 'projects/svart-security/tools/', text: 'Follows Svart AI. Work starts in March 2027.' },
-    { project: 'This website', state: 'Live', href: 'changelog/', text: 'Version 0.4.0: a clearer hire summary, honest dated statuses and one set of visual styles.' },
+    { project: 'This website', state: 'Live', href: 'changelog/', text: 'A new look that sounds more like me, with the story since 2013 up front.' },
   ],
 };
 
@@ -45,7 +45,7 @@ export const GITHUB = 'https://github.com/JaegerGRS';
 export const REPOS = {
   site: `${GITHUB}/JaegerGRS-Site`,
   jae: `${GITHUB}/JAE`,
-  jaethetech: 'https://github.com/JaeTheTech/JaeTheTech.com',
+  jaethetech: `${GITHUB}/JaeTheTech-Site`,
 };
 
 // No CV is published until the owner approves a document. To publish one, copy it into

@@ -121,7 +121,7 @@ for (const p of pages) check((await req(p)).status === 200, `200 ${p}`);
 check((await req('/inbox/')).status === 503, 'inbox fails closed until Cloudflare Access and storage are configured');
 check((await req('/assets/og/og-default.png')).headers.get('cache-control') === 'public, max-age=604800', 'images are cached for a week');
 check(/must-revalidate/.test((await req('/assets/main.js')).headers.get('cache-control') || ''), 'scripts revalidate');
-check((await req('/assets/fonts/manrope.woff2')).status === 200, 'self-hosted font is served');
+check((await req('/assets/fonts/dm-sans.woff2')).status === 200, 'self-hosted font is served');
 check(!/https?:\/\//.test((await req('/')).headers.get('content-security-policy') || ''), 'CSP allows no third-party hosts');
 check((await (await req('/')).text()).includes('assets/og/og-default.png'), 'pages point at the social card');
 

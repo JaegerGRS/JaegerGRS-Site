@@ -34,7 +34,7 @@ agent/                   The PC side of the Rig API
   installer/             WXS source and build-msi.ps1: the per-user Windows installer (JaegerRigAgent-1.0.0.msi)
   rig-agent.mjs          Optional Node version of the agent, also syntax-checked in CI
 
-scripts/                 check-site.mjs (incl. SEO rules), test-worker.mjs, make-brand-assets.ps1, dev.mjs, selfhost.ps1, notes-server.mjs
+scripts/                 check-site.mjs (incl. SEO rules), test-worker.mjs, brand.mjs, dev.mjs, selfhost.ps1, notes-server.mjs
 .github/workflows/       CI checks, tray app build, optional Cloudflare deploy
 wrangler.toml            Worker, Durable Objects, D1 inbox, email and static assets config
 migrations/              D1 schema for contact inbox and inbound email
@@ -69,7 +69,7 @@ Do not hand-edit the generated `.html` files; commit them together with the sour
 - **New page:** add it to a file in `src/site/pages/`, import that file in `src/site/build.mjs` if it is new, add the URL to the list in `scripts/test-worker.mjs`, then run `npm run verify`.
 - **Security:** no inline styles or scripts and no third-party hosts; the Content Security Policy in `src/lib/security.mjs` blocks them and a test fails if one is added.
 - **SEO:** `src/site/components.mjs` builds the title, description, canonical, Open Graph, Twitter, icon and JSON-LD tags for every page. Titles must be 60 characters or fewer and descriptions 155 or fewer; the build fails otherwise. `npm run check` enforces the rest (see `scripts/check-site.mjs`).
-- **Brand images:** `powershell -ExecutionPolicy Bypass -File scripts/make-brand-assets.ps1` regenerates the social cards (`public/assets/og/`), the Apple touch icon, the manifest icons and `favicon.ico`.
+- **Brand images:** `node scripts/brand.mjs` regenerates the social cards (`public/assets/og/`), the Apple touch icon, the manifest icons and `favicon.ico`.
 - Formatting rules are in `.editorconfig` (UTF-8, LF, two-space indent).
 
 ## Deploy to Cloudflare
