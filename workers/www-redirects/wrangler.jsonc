@@ -1,0 +1,14 @@
+// Deploy with: npx wrangler deploy -c workers/www-redirects/wrangler.jsonc
+{
+  "name": "www-redirects",
+  "account_id": "3efd2b3c0816c2935ed54d8d26b1807f",
+  "main": "index.js",
+  "compatibility_date": "2026-12-19",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    // Already has a proxied DNS record (an old, stopped tunnel), so this is a route, not a custom domain.
+    { "pattern": "www.svartsecurity.org/*", "zone_name": "svartsecurity.org" },
+    { "pattern": "www.jaethetech.com", "custom_domain": true }
+  ]
+}
