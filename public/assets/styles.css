@@ -186,3 +186,8 @@ main:focus{outline:none}
 @media(max-width:700px){.menu-toggle,.wordmark,.btn,.nav nav a,.footer a,.filters button,.crumbs a,.text-link:not(.inline),main a:not(.inline){min-height:44px}.crumbs a,.text-link:not(.inline){min-width:44px}.wordmark,.nav nav a{display:inline-flex;align-items:center}.nav nav a{display:flex}}
 /* Readable measure: body paragraphs stop at about 60 characters wide on large screens. */
 main p{max-width:60ch}
+/* Full-desktop fixes: keep five-item rows full, restore the gap under headings, and space the footer logo. */
+.lead.lead-sm{margin-top:20px}
+.footer a.wordmark{display:inline-flex}
+.link-row:has(>:nth-child(5):last-child){grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+@media(min-width:701px){.g3>.card:nth-child(5):last-child{grid-column:span 2}}

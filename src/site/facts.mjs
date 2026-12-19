@@ -52,4 +52,5 @@ export const REPOS = {
 // public/assets/ and set, for example: { file: 'assets/Jaeger_Stratton_CV.pdf', updated: 'October 2026' }
 export const CV = null;
 
+// Cloudflare Email Routing forwards this address to the owner's own inbox, which stays private.
 export const CONTACT_EMAIL = 'contact@jaegergrs.com';

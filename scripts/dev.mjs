@@ -36,8 +36,16 @@ function rebuild(reason) {
 
 // Generated HTML changes during a build, so only src/ and the hand-written assets trigger one.
 watch(join(root, 'src'), { recursive: true }, (_, f) => f && rebuild(`src/${f}`));
-watch(join(pub, 'assets'), { recursive: true }, (_, f) => {
-  if (f) { log(`asset changed: ${f}`); for (const r of listeners) r.write('data: reload\n\n'); }
+// Windows also reports an event when a file is only read, so reload just when the modified time moves.
+const started = Date.now();
+const seen = new Map();
+watch(join(pub, 'assets'), { recursive: true }, async (_, f) => {
+  if (!f) return;
+  const info = await stat(join(pub, 'assets', f)).catch(() => null);
+  if (info && (info.isDirectory() || info.mtimeMs <= (seen.get(f) ?? started))) return;
+  seen.set(f, info ? info.mtimeMs : 0);
+  log(`asset changed: ${f}`);
+  for (const r of listeners) r.write('data: reload\n\n');
 });
 
 createServer(async (req, res) => {

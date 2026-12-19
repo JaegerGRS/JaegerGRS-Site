@@ -20,6 +20,8 @@ const v040 = release(VERSION, '2026-12-18', '18 December 2026', 'Hire summary, N
   Improvements: [
     'One visual system: shared type scale, focus styles, reduced-motion handling and sentence-case labels, with text colours checked for WCAG AA contrast.',
     'Branding: "Jaeger Stratton" is the display name everywhere; JaegerGRS is used only as the handle.',
+    'The contact address is now contact@jaegergrs.com, forwarded by Cloudflare Email Routing.',
+    'Desktop layout: cards and link rows no longer leave one item alone on a row, and the footer logo no longer touches the name.',
     'One "Get in touch" call to action per page, and Changelog listed once in the footer.',
     'Statuses that describe the present are dated 15 October or 18 December 2026.',
   ],
