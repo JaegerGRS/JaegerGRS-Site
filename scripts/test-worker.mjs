@@ -265,6 +265,23 @@ check(oversized.rejection.includes('too large'), 'oversized inbound email is rej
   env = was;
 }
 
+// ---- the owner's other addresses: people go to Mail, machines and files to the inbox the address has always had, and nothing is lost
+{
+  const was = env, took = [], forwarded = [], refused = []; let mailOk = true, forwardOk = true;
+  const vars = { CHAT_KEY: 'on', MAILBOX: 'vps@jaegergrs.com contact@example.com', MAIL_COPIES: '{"example.com":"me@example.org"}', CHAT: { idFromName: (n) => n, get: () => ({ mail: async (m) => { if (mailOk === 'throws') throw new Error('down'); if (mailOk) took.push(m); return { ok: mailOk }; } }) } }; env = makeEnv(vars);
+  const go = async (o = {}) => { took.length = forwarded.length = refused.length = 0; const from = o.from || 'person@example.net', to = o.to || 'contact@example.com', raw = [...(o.heads || []), `From: Alex <${from}>`, `To: ${to}`, 'Subject: Hi', ...(o.body || ['Content-Type: text/plain; charset=utf-8', '', 'Hello'])].join('\r\n');
+    await worker.email({ from: o.envelope ?? from, to, headers: new Headers(o.auto ? { 'auto-submitted': 'auto-replied' } : {}), rawSize: o.size || raw.length, raw: new Response(raw).body, setReject: (x) => refused.push(x), forward: async (x) => { if (!forwardOk) throw new Error('no'); forwarded.push(x); } }, env); return [took.length, forwarded.length, refused.length].join(); };
+  const file = ['MIME-Version: 1.0', 'Content-Type: multipart/mixed; boundary=b', '', '--b', 'Content-Type: text/plain', '', 'See this', '--b', 'Content-Type: application/pdf; name="a.pdf"', 'Content-Disposition: attachment; filename="a.pdf"', 'Content-Transfer-Encoding: base64', '', 'AAAA', '--b--'];
+  check(await go() === '1,0,0' && took[0].to === 'contact@example.com', 'a person goes to Mail, with the address they wrote to', took[0]);
+  check(await go({ body: file }) === '1,1,0' && forwarded[0] === 'me@example.org' && /Attached: a\.pdf\. The original email/.test(took[0].text), 'a file sends the original to the inbox too', took[0]);
+  for (const o of [{ from: 'no-reply@example.net' }, { heads: ['List-Unsubscribe: <https://x.example>'] }, { auto: true }, { envelope: '' }, { size: 11 * 1024 * 1024 }]) check(await go(o) === '0,1,0', `kept for the inbox: ${JSON.stringify(o)}`);
+  mailOk = false; check(await go() === '0,1,0', 'Mail is full: the inbox gets it'); mailOk = 'throws'; check(await go() === '0,1,0', 'Mail breaks: the inbox gets it'); mailOk = true;
+  forwardOk = false; check(await go({ from: 'no-reply@example.net' }) === '1,0,0', 'the inbox breaks: Mail gets it'); check(await go({ body: file }) === '1,0,0' && /not kept: a\.pdf/.test(took[0].text), 'and it says the file was not kept'); mailOk = false; check(await go() === '0,0,1', 'both break: the sender is told'); mailOk = forwardOk = true;
+  check(await go({ to: 'vps@jaegergrs.com', body: file }) === '1,0,0' && await go({ to: 'vps@jaegergrs.com', auto: true }) === '0,0,0', 'an address with no inbox only has Mail');
+  await go({ body: ['Content-Type: text/html; charset=utf-8', '', '<p>Look <a class="x" href="https://shop.example/a?b=1&amp;c=2">at <b>this</b></a> and <a href="https://x.example/">https://x.example/</a>, <a href="javascript:alert(1)">no</a></p>'] }); check(/at\s+this\s+\(https:\/\/shop\.example\/a\?b=1&c=2\)/.test(took[0].text) && took[0].text.split('x.example').length === 2 && !/javascript/.test(took[0].text), 'a link keeps its real address', took[0].text);
+  env = makeEnv({ ...vars, MAIL_COPIES: 'not json' }); check(await go() === '1,0,0' && await go({ from: 'no-reply@example.net' }) === '1,0,0', 'a broken setting loses nothing'); env = was;
+}
+
 const rsa = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);
 const publicJwk = await crypto.subtle.exportKey('jwk', rsa.publicKey);
 publicJwk.kid = 'test-access-key';

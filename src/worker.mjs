@@ -152,7 +152,8 @@ export default {
   },
   async email(message, env) {
     try {
-      if (env.MAILBOX && String(message.to).toLowerCase() === env.MAILBOX) await receiveMailbox(message, env);
+      const to = String(message.to).toLowerCase();
+      if (String(env.MAILBOX || '').split(/\s+/).includes(to)) await receiveMailbox(message, env, to);
       else await receiveEmail(message, env);
     } catch (error) {
       console.error('incoming email storage failed', error?.name || 'Error');

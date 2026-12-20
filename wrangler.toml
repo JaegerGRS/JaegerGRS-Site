@@ -59,7 +59,7 @@ INBOX_REPLY_TO = "contact@jaegergrs.com"
 CHAT_HOST = "jaegergrs.com"
 CHAT_KEY = "8qX8OSr03vhk8n5-BZwkSa_YglAvDMBmQ5XTJc9oQ2w"
 # Email to this address goes to the private apps too, never to Gmail.
-MAILBOX = "vps@jaegergrs.com"
+MAILBOX = "vps@jaegergrs.com contact@jaethetech.com contact@svartsecurity.org support@svartsecurity.org security@svartsecurity.org"
 
 # Secrets (never put these here). Set with: npx wrangler secret put <NAME>
 #   RIG_TOKEN        pairing key the PC app uses to send live stats (32+ chars)
