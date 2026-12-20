@@ -4,7 +4,7 @@
 // Marks are plain SVG below. Icons are rendered with sharp (it comes with wrangler) and share images with Edge,
 // so there is nothing extra to install. PNGs are written with a small palette to keep them light.
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -75,7 +75,7 @@ const CARDS = {
 async function shots(jobs) {
   const exe = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(existsSync);
   if (!exe) throw new Error('Edge or Chrome is needed for the share images');
-  const child = spawn(exe, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${mkdtempSync(join(tmpdir(), 'brand-'))}`, '--no-first-run', '--hide-scrollbars', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  const dir = mkdtempSync(join(tmpdir(), 'brand-')), child = spawn(exe, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`, '--no-first-run', '--hide-scrollbars', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
   const ws = new WebSocket(await new Promise((ok, no) => { let b = ''; setTimeout(() => no(new Error('browser did not start')), 20000); child.stderr.on('data', d => { b += d; const m = b.match(/ws:\/\/\S+/); if (m) ok(m[0]); }); }));
   await new Promise(r => { ws.onopen = r; });
   let n = 1; const wait = new Map(); ws.onmessage = e => { const m = JSON.parse(e.data); wait.get(m.id)?.(m.result); };
@@ -91,7 +91,7 @@ async function shots(jobs) {
     mkdirSync(dirname(file), { recursive: true });
     await sharp(Buffer.from(shot.data, 'base64')).png({ palette: true, quality: 88, effort: 10 }).toFile(file);
   }));
-  await send('Browser.close');
+  send('Browser.close'); await new Promise(r => { child.on('exit', r); setTimeout(r, 4000); }); try { rmSync(dir, { recursive: true, force: true, maxRetries: 8, retryDelay: 250 }); } catch { /* still held: Windows clears it later */ }
 }
 
 const names = process.argv[2] === 'all' ? Object.keys(SITES) : [process.argv[2] || 'jaegergrs'];
