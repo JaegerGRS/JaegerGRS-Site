@@ -80,7 +80,7 @@ export function page({ file, title, desc, section, theme = '', body, crumbs = []
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="${up}assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${up}assets/styles.css">${schema}${workLd}${siteLd}${crumbLd}
+<link rel="stylesheet" href="${up}assets/styles.css">${/ data-chat=| id="chat"/.test(body) ? `\n<link rel="stylesheet" href="${up}assets/messages.css">` : ''}${schema}${workLd}${siteLd}${crumbLd}
 </head>
 <body class="${theme}">
 <a class="skip" href="#main">Skip to main content</a>
@@ -97,7 +97,7 @@ ${crumbHtml}${houseStyle(body).replace(/\{up\}/g, up)}
 </div>
 <div class="footer-bottom"><small>© <span id="year">2026</span> Jaeger Stratton</small></div>
 </div></footer>
-<script src="${up}assets/main.js" defer></script>${body.includes('data-contact-form') ? `<script src="${up}assets/contact.js" defer></script>` : ''}${body.includes('data-rig') ? `<script src="${up}assets/rig.js" defer></script>` : ''}
+<script src="${up}assets/main.js" defer></script>${/ data-chat=| id="chat"/.test(body) ? `<script src="${up}assets/messages.js" defer></script>` : ''}${body.includes('data-rig') ? `<script src="${up}assets/rig.js" defer></script>` : ''}
 </body></html>
 `;
 }

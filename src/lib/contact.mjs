@@ -1,4 +1,5 @@
 import { str, json, readLimited } from './util.mjs';
+import { startChat } from './chat.mjs';
 
 const TOPICS = new Set(['Job or role', 'Project or collaboration', 'PC building or repair help', 'Buy the Rig API', 'Something else']);
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9.-]{0,251}[A-Za-z0-9])?\.[A-Za-z]{2,}$/;
@@ -27,6 +28,13 @@ export async function handleContact(request, env) {
     else return reply(415, 'bad_request', 'Unsupported content type.');
   } catch { return reply(400, 'bad_request', 'Could not read that message.'); }
   if (!data || typeof data !== 'object') return reply(400, 'bad_request', 'Could not read that message.');
+
+  // The form itself uses /api/chat/start. This is for browsers without scripts and pages left open from before.
+  if (env.CHAT_KEY) {
+    const r = await startChat(env, { name: data.name, email: data.email, topic: data.topic, text: data.message, notify: data.notify === 'on' || data.notify === true, website: data.website }, request.headers.get('cf-connecting-ip') || 'unknown');
+    if (wantsJson) return r.ok ? json({ ok: true, code: 'sent', message: 'Thanks! Your message has been sent.' }) : json({ ok: false, code: 'not_sent', message: r.error }, r.status);
+    return new Response(null, { status: 303, headers: { Location: r.ok ? `${origin}/messages/#${r.key}` : `${origin}/contact/#contact-form`, 'Cache-Control': 'no-store' } });
+  }
 
   // Bots fill the hidden field; pretend success so they learn nothing.
   if (str(data.website, 50)) return reply(200, 'sent', 'Thanks!');

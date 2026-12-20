@@ -20,9 +20,22 @@ class_name = "RigHub"
 name = "GUARD"
 class_name = "Guard"
 
+# Suggested replies in the private apps (only when asked for)
+[ai]
+binding = "AI"
+
+# Messages waiting for the private apps on the VPS
+[[durable_objects.bindings]]
+name = "CHAT"
+class_name = "Chat"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["RigHub", "Guard"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Chat"]
 
 # Outbound email for form notifications and inbox replies (Cloudflare Email Service)
 [[send_email]]
@@ -42,6 +55,11 @@ ALLOWED_ORIGINS = "https://jaegergrs.com"
 INBOX_ALLOWED_EMAIL = "contact@jaegergrs.com"
 # Replies sent from /inbox ask people to answer this routed address, so the private Gmail stays hidden.
 INBOX_REPLY_TO = "contact@jaegergrs.com"
+# The private apps on the VPS connect to /api/chat/link for messages. This is their public key (not a secret). Empty = not set up.
+CHAT_HOST = "jaegergrs.com"
+CHAT_KEY = ""
+# Email to this address goes to the private apps too, never to Gmail.
+MAILBOX = "vps@jaegergrs.com"
 
 # Secrets (never put these here). Set with: npx wrangler secret put <NAME>
 #   RIG_TOKEN        pairing key the PC app uses to send live stats (32+ chars)

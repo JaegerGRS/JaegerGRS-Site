@@ -1,4 +1,5 @@
 import PostalMime from 'postal-mime';
+import { line, room, words } from './chat.mjs';
 
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9.-]{0,251}[A-Za-z0-9])?\.[A-Za-z]{2,}$/;
 const MAX_RAW = 128 * 1024;
@@ -8,6 +9,7 @@ const clean = (value, max) => String(value || '').replace(/[\r\n\x00-\x1F\x7F]+/
 function plainText(email) {
   if (email.text) return email.text.replace(/\r\n?/g, '\n').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '').trim();
   return String(email.html || '')
+    .replace(/<(head|style|script|title)\b[\s\S]*?<\/\1\s*>/gi, ' ')
     .replace(/<(br|\/p|\/div|\/li|\/tr)\b[^>]*>/gi, '\n')
     .replace(/<[^>]*>/g, ' ')
     .replace(/&nbsp;/gi, ' ')
@@ -19,6 +21,27 @@ function plainText(email) {
     .replace(/[ \t]+\n/g, '\n')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
+}
+
+// What the person wrote, without the copy of the earlier emails that email apps add underneath.
+export function newWords(text) {
+  const cut = text.replace(/\n\s*(On|Am|Le|El) [^\n]{5,200}(\n[^\n]{0,200})?(wrote|schrieb|écrit|escribió)\s*:\s*\n[\s\S]*$/i, '').replace(/\n\s*-{2,}\s*Original Message\s*-{2,}[\s\S]*$/i, '').replace(/(\n>[^\n]*)+\s*$/, '').trim();
+  return cut || text;
+}
+
+// Email to the VPS's own address. It goes to the private apps and nowhere else.
+export async function receiveMailbox(message, env) {
+  if (!env.CHAT_KEY || !env.CHAT) return message.setReject('This address is not switched on yet.');
+  if (message.rawSize > 10 * 1024 * 1024) return message.setReject('That email is too large. Please send a smaller one.');
+  // Bounces and out-of-office answers would only start loops
+  if (!message.from || /auto-replied/i.test(message.headers.get('auto-submitted') || '')) return console.log('mailbox: an automatic answer was dropped');
+  const email = await PostalMime.parse(message.raw, { attachmentEncoding: 'arraybuffer', maxNestingDepth: 12 });
+  const from = clean(email.from?.address || message.from, 254).toLowerCase(); if (!EMAIL_RE.test(from)) return message.setReject('The sender address is invalid.');
+  const files = email.attachments.filter((a) => a.disposition !== 'inline').map((a) => line(a.filename || 'a file', 60));
+  let text = newWords(words(plainText(email))); if (text.length > 19_000) text = `${text.slice(0, 19_000)}\n\n[The rest was too long to keep.]`;
+  if (files.length) text = `${text}\n\n[Attached but not kept: ${files.slice(0, 10).join(', ')}]`.trim();
+  const r = await room(env).mail({ email: from, name: line(email.from?.name, 80) || from, topic: line(email.subject, 120) || 'No subject', text: text || '[This email had no words in it.]', mid: /^<[^\s<>]{1,250}>$/.test(email.messageId || '') ? email.messageId : undefined });
+  if (!r.ok) message.setReject('Too many emails right now. Please try again later.');
 }
 
 export async function receiveEmail(message, env) {

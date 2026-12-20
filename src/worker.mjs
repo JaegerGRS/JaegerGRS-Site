@@ -1,12 +1,14 @@
 import { handleContact } from './lib/contact.mjs';
 import { handleInbox } from './lib/inbox.mjs';
 import { authorizeInbox } from './lib/inbox-auth.mjs';
-import { receiveEmail } from './lib/email-receive.mjs';
+import { receiveEmail, receiveMailbox } from './lib/email-receive.mjs';
+import { Chat, handleChat } from './lib/chat.mjs';
 import { SECURITY_TXT, secure } from './lib/security.mjs';
 import { json, readLimited, safeEqual } from './lib/util.mjs';
 
 export { RigHub } from './rig-hub.mjs';
 export { Guard } from './guard.mjs';
+export { Chat };
 
 const REDIRECTS = new Map([
   ['/index.html', '/'],
@@ -88,6 +90,9 @@ async function handle(request, env, ctx) {
       return secure(new Response(SECURITY_TXT, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } }), { api: true });
     }
 
+    // Messages: the contact form, the private reply page, and the link to the VPS that keeps them
+    if (url.pathname.startsWith('/api/chat/')) return handleChat(request, env);
+
     if (url.pathname === '/api/contact') {
       if (request.method !== 'POST') return secure(json({ ok: false, code: 'method_not_allowed' }, 405, { Allow: 'POST' }), { api: true });
       return secure(await handleContact(request, env), { api: true });
@@ -147,7 +152,8 @@ export default {
   },
   async email(message, env) {
     try {
-      await receiveEmail(message, env);
+      if (env.MAILBOX && String(message.to).toLowerCase() === env.MAILBOX) await receiveMailbox(message, env);
+      else await receiveEmail(message, env);
     } catch (error) {
       console.error('incoming email storage failed', error?.name || 'Error');
       message.setReject('The site inbox could not store this message.');

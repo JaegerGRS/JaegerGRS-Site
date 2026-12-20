@@ -17,6 +17,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="../assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/messages.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jaegergrs.com/"},{"@type":"ListItem","position":2,"name":"Contact"}]}</script>
 </head>
 <body class="">
@@ -25,18 +26,18 @@
 <main id="main" tabindex="-1">
 <div class="container crumb-wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span>Contact</nav></div><section class="page-hero"><div class="container"><h1>Write to me</h1><p class="lead">About a job, a project, a PC that won't behave, or the Rig API. I'm in the UK and open to remote, hybrid and international work.</p><div class="actions"><a class="btn primary" href="mailto:contact@jaegergrs.com">Email me</a><a class="btn secondary" href="https://www.linkedin.com/in/jaegergrs/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></div></div></section>
 <section class="section container">
-<div class="two"><div><h2 class="title">Send a message</h2><p class="form-note">I'm autistic and I'm better in writing than on the phone, so this is the best way to reach me. I'll reply by email.</p>
-<div class="note" id="privacy"><strong>Privacy, in short.</strong> Messages sent through this form are stored in a private Cloudflare-hosted inbox until I delete the site copy. Archived messages remain stored. Email notifications, and anything sent to contact@jaegergrs.com, are delivered to my existing email account, where they remain until deleted there. Replies sent from the site inbox are retained with the conversation and sent to the sender. The form's notification includes the country Cloudflare detects for your connection. To limit spam, the Worker keeps a salted, shortened hash of your IP address and recent message times for up to 24 hours; it does not keep the IP address itself. Cloudflare and my email provider also process this information, and Cloudflare request-log retention follows the account configuration. I use your details to respond to your enquiry.</div></div>
-<form id="contact-form" class="form" method="post" action="/api/contact" data-contact-form>
-<p class="fine">All fields are required. The topic has a default.</p>
-<label>Your name<input name="name" data-err="invalid_name" type="text" autocomplete="name" required minlength="2" maxlength="80"></label>
-<label>Your email<input name="email" data-err="invalid_email" type="email" autocomplete="email" required maxlength="254"></label>
+<div class="two"><div><h2 class="title">Send a message</h2><p class="form-note">I'm autistic and I'm better in writing than on the phone, so this is the best way to reach me. I'll reply on a private page on this site, and you can write back there.</p>
+<p class="form-note">Already sent one? <a class="inline" href="../messages/">Read your messages</a>.</p>
+<div class="note" id="privacy"><strong>Privacy, in short.</strong> Your message waits at Cloudflare, which runs this site, until my own server collects it. The copy here is then deleted. I keep the conversation on my server until you or I delete it, or for a year after the last message. Your email address is optional. If you tick the box, it is used to send one short email when there is a reply. To limit spam, a scrambled version of your IP address is kept with the conversation, never the address itself. An AI at Cloudflare may help me word a reply, but I read and send every one myself. Anything you send to contact@jaegergrs.com by email goes to my email account instead.</div></div>
+<form id="contact-form" class="form" method="post" action="/api/contact" data-chat="../messages/">
+<label>Your name<input name="name" type="text" autocomplete="name" required minlength="2" maxlength="80"></label>
 <label>What is it about?<select name="topic"><option>Job or role</option><option>Project or collaboration</option><option>PC building or repair help</option><option>Buy the Rig API</option><option>Something else</option></select></label>
-<label>Message<textarea name="message" data-err="invalid_message" rows="6" required minlength="10" maxlength="4000"></textarea></label>
+<label>Message<textarea name="message" rows="6" required minlength="2" maxlength="4000"></textarea></label>
+<label>Your email (optional)<input name="email" type="email" autocomplete="email" maxlength="254"></label>
+<label class="chat-tick"><input name="notify" type="checkbox"> <span>Email me when there's a reply</span></label>
 <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
-<input type="hidden" name="t" value="">
 <button class="btn primary" type="submit">Send message</button>
-<p class="form-status" id="form-status" data-form-status role="status" aria-live="polite" tabindex="-1"></p>
+<p class="form-status" data-said role="status" hidden></p>
 <noscript><p class="form-note">Scripts are off, so the form will send as a normal page request. You can also <a href="mailto:contact@jaegergrs.com">email me</a>.</p></noscript>
 </form></div></section>
 <section class="section container pt0"><div class="link-row"><a href="mailto:contact@jaegergrs.com"><span>Email<small>contact@jaegergrs.com</small></span></a><a href="https://www.linkedin.com/in/jaegergrs/" target="_blank" rel="noopener noreferrer"><span>LinkedIn<small>/in/jaegergrs</small></span></a><a href="https://x.com/JaegerGRS" target="_blank" rel="noopener noreferrer"><span>X<small>@JaegerGRS</small></span></a><a href="https://www.facebook.com/JaegerGRStratton" target="_blank" rel="noopener noreferrer"><span>Facebook<small>JaegerGRStratton</small></span></a><a href="https://github.com/JaegerGRS" target="_blank" rel="noopener noreferrer"><span>GitHub<small>JaegerGRS</small></span></a></div></section>
@@ -50,5 +51,5 @@
 </div>
 <div class="footer-bottom"><small>© <span id="year">2026</span> Jaeger Stratton</small></div>
 </div></footer>
-<script src="../assets/main.js" defer></script><script src="../assets/contact.js" defer></script>
+<script src="../assets/main.js" defer></script><script src="../assets/messages.js" defer></script>
 </body></html>

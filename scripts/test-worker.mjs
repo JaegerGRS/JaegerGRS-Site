@@ -2,7 +2,11 @@
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { dirname, join, resolve, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import worker, { RigHub, Guard } from '../src/worker.mjs';
+import { registerHooks } from 'node:module';
+
+// cloudflare:workers only exists on Cloudflare. The messages part is tested whole, against the real runtime, in the Control Room project.
+registerHooks({ resolve: (name, context, next) => name === 'cloudflare:workers' ? { url: 'data:text/javascript,export class DurableObject{constructor(ctx,env){this.ctx=ctx;this.env=env}}', shortCircuit: true } : next(name, context) });
+const { default: worker, RigHub, Guard } = await import('../src/worker.mjs');
 
 const dist = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'public');
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.xml': 'application/xml', '.txt': 'text/plain' };
@@ -116,7 +120,7 @@ let failed = false;
 const check = (ok, label) => { console.log(ok ? 'OK  ' : 'FAIL', label); if (!ok) failed = true; };
 
 // ---- static site
-const pages = ['/', '/projects/', '/projects/svart-security/', '/projects/svart-security/tools/', '/projects/grey-signal/', '/projects/grey-signal/build/', '/projects/grey-signal/channel/', '/projects/jaethetech/', '/projects/jaethetech/personal-ai/', '/projects/jae/', '/projects/jae/engineering/', '/projects/story-ai/', '/projects/story-ai/pipeline/', '/projects/rig-api/', '/projects/rig-api/install/', '/projects/rig-api/pricing/', '/projects/rig-api/what-you-get/', '/embed/rig-embed.js', '/embed/rig-embed.css', '/projects/hardware/', '/expertise/', '/expertise/hardware/', '/expertise/development/', '/about/', '/about/journey/', '/contact/', '/changelog/', '/robots.txt', '/sitemap.xml', '/assets/styles.css', '/assets/main.js', '/assets/boot.js', '/assets/rig.js', '/assets/contact.js', '/assets/inbox.js', '/assets/inbox.css', '/assets/favicon.svg'];
+const pages = ['/', '/projects/', '/projects/svart-security/', '/projects/svart-security/tools/', '/projects/grey-signal/', '/projects/grey-signal/build/', '/projects/grey-signal/channel/', '/projects/jaethetech/', '/projects/jaethetech/personal-ai/', '/projects/jae/', '/projects/jae/engineering/', '/projects/story-ai/', '/projects/story-ai/pipeline/', '/projects/rig-api/', '/projects/rig-api/install/', '/projects/rig-api/pricing/', '/projects/rig-api/what-you-get/', '/embed/rig-embed.js', '/embed/rig-embed.css', '/projects/hardware/', '/expertise/', '/expertise/hardware/', '/expertise/development/', '/about/', '/about/journey/', '/contact/', '/changelog/', '/robots.txt', '/sitemap.xml', '/assets/styles.css', '/assets/main.js', '/assets/boot.js', '/assets/rig.js', '/assets/messages.js', '/assets/messages.css', '/messages/', '/assets/inbox.js', '/assets/inbox.css', '/assets/favicon.svg'];
 for (const p of pages) check((await req(p)).status === 200, `200 ${p}`);
 check((await req('/inbox/')).status === 503, 'inbox fails closed until Cloudflare Access and storage are configured');
 check((await req('/assets/og/og-default.png')).headers.get('cache-control') === 'public, max-age=604800', 'images are cached for a week');
@@ -183,6 +187,16 @@ check((await req('/api/contact')).status === 405, 'GET /api/contact is 405');
 
 const form = await req('/api/contact', { method: 'POST', body: new URLSearchParams({ ...good, message: 'A plain form post from a browser without scripts.' }).toString(), headers: { 'Content-Type': 'application/x-www-form-urlencoded', Origin: 'https://jaegergrs.com', 'CF-Connecting-IP': '192.0.2.50' } });
 check(form.status === 303 && form.headers.get('location').includes('status=sent'), 'no-JS form post redirects back with status');
+
+// ---- once the VPS is connected, the old form address hands over to the private messages
+{
+  const took = [], was = env, KEY = 'k'.repeat(43); env = makeEnv({ CHAT_KEY: 'on', MAILBOX: 'vps@jaegergrs.com', CHAT: { idFromName: (n) => n, get: () => ({ start: async (m, from) => { took.push([m, from]); return { ok: true, key: KEY }; } }) } });
+  const plain = (o = {}) => req('/api/contact', { method: 'POST', body: new URLSearchParams({ name: 'Sam', message: 'From a browser without scripts', email: '', ...o }).toString(), headers: { 'Content-Type': 'application/x-www-form-urlencoded', Origin: 'https://jaegergrs.com', 'CF-Connecting-IP': '192.0.2.51' } });
+  let p = await plain(); check(p.status === 303 && p.headers.get('location') === `https://jaegergrs.com/messages/#${KEY}` && took.length === 1 && took[0][0].text === 'From a browser without scripts' && took[0][0].notify === false, 'no-JS message goes to the VPS and opens the private page');
+  p = await plain({ notify: 'on' }); check(p.status === 303 && p.headers.get('location').includes('/contact/') && took.length === 1, 'no-JS message asking for an email without giving one goes back to the form');
+  p = await plain({ website: 'http://spam' }); check(took.length === 1, 'no-JS robots are dropped');
+  check((await req('/api/chat/link')).status === 404 && (await req('/messages/')).status === 200, 'the link is hidden and the private page is served'); env = was;
+}
 
 const ip = { 'CF-Connecting-IP': '192.0.2.99' };
 const codes = [];

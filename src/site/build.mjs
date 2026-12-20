@@ -31,7 +31,7 @@ for (const p of pages) {
   writeFileSync(out, html);
 }
 
-const urls = pages.filter(p => p.file !== '404.html').map(p => `${SITE}/${p.file.replace(/index\.html$/, '')}`);
+const urls = pages.filter(p => p.file !== '404.html' && !p.noindex).map(p => `${SITE}/${p.file.replace(/index\.html$/, '')}`);
 writeFileSync(join(PUBLIC, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => ` <url><loc>${u}</loc><lastmod>${DATE}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 // robots.txt does not disallow /inbox: a crawler must be able to read the noindex on it. Private pages are kept out of the sitemap.

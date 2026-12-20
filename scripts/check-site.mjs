@@ -52,7 +52,8 @@ for (const file of pages) {
   if (title && title.length > 60) fail(`${rel}: title over 60 characters (${title.length})`);
   const descLen = /<meta name="description" content="([^"]*)"/.exec(html)?.[1].length ?? 0;
   if (descLen > 155 || descLen < 50) fail(`${rel}: meta description must be 50 to 155 characters (${descLen})`);
-  if (rel !== '404.html' && /name="robots"[^>]*noindex/.test(html)) fail(`${rel}: unexpected noindex`);
+  if (rel !== '404.html' && rel !== 'messages/index.html' && /name="robots"[^>]*noindex/.test(html)) fail(`${rel}: unexpected noindex`);
+  if (rel === 'messages/index.html' && !/name="robots" content="noindex"/.test(html)) fail('messages/index.html must be noindex: it is private');
   if (rel === '404.html' && !/name="robots" content="noindex"/.test(html)) fail('404.html should be noindex');
   // Catches template slips such as an unresolved placeholder.
   if (/\$\{|>undefined<|>null<|\bundefined\b(?![^<]*<\/script>)/.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))) fail(`${rel}: leaked template text or undefined`);
@@ -160,6 +161,7 @@ const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
 for (const file of pages) {
   const rel = relative(root, file).replace(/\\/g, '/');
   if (rel === '404.html') continue;
+  if (rel === 'messages/index.html') { if (sitemap.includes('/messages/')) fail('messages must stay out of the sitemap'); continue; }
   if (!sitemap.includes(`<loc>https://jaegergrs.com/${rel.replace(/index\.html$/, '')}</loc>`)) fail(`${rel}: not in sitemap`);
 }
 for (const m of sitemap.matchAll(/<loc>https:\/\/jaegergrs\.com\/([^<]*)<\/loc>/g)) {
