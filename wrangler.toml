@@ -57,7 +57,7 @@ INBOX_ALLOWED_EMAIL = "contact@jaegergrs.com"
 INBOX_REPLY_TO = "contact@jaegergrs.com"
 # The private apps on the VPS connect to /api/chat/link for messages. This is their public key (not a secret). Empty = not set up.
 CHAT_HOST = "jaegergrs.com"
-CHAT_KEY = ""
+CHAT_KEY = "8qX8OSr03vhk8n5-BZwkSa_YglAvDMBmQ5XTJc9oQ2w"
 # Email to this address goes to the private apps too, never to Gmail.
 MAILBOX = "vps@jaegergrs.com"
 
