@@ -29,6 +29,14 @@ export function newWords(text) {
   return cut || text;
 }
 
+// Whether the sender's address is proven, and a person is likely to be behind it. Only these may get an automatic answer, because
+// anyone can put someone else's address on an email. Cloudflare's own check is the one that counts, and every copy of it has to agree.
+export function realSender(email, from) {
+  const all = (name) => (email.headers || []).filter((h) => h.key === name).map((h) => String(h.value)), checks = all('authentication-results').filter((v) => /^\s*mx\.cloudflare\.net\s*;/i.test(v));
+  const machine = all('auto-submitted').some((v) => !/^\s*no\b/i.test(v)) || all('precedence').some((v) => /bulk|list|junk|auto/i.test(v)) || ['list-id', 'list-unsubscribe', 'x-auto-response-suppress', 'x-autoreply', 'feedback-id'].some((h) => all(h).length) || /^(no-?_?reply|do-?not-?reply|mailer-daemon|postmaster|bounces?|notifications?|alerts?|newsletter|news|updates?|info|marketing|billing|accounts?)\b/i.test(from);
+  return !machine && checks.length > 0 && checks.every((v) => /\bdmarc=pass\b/i.test(v));
+}
+
 // Email to the VPS's own address. It goes to the private apps and nowhere else.
 export async function receiveMailbox(message, env) {
   if (!env.CHAT_KEY || !env.CHAT) return message.setReject('This address is not switched on yet.');
@@ -40,7 +48,7 @@ export async function receiveMailbox(message, env) {
   const files = email.attachments.filter((a) => a.disposition !== 'inline').map((a) => line(a.filename || 'a file', 60));
   let text = newWords(words(plainText(email))); if (text.length > 19_000) text = `${text.slice(0, 19_000)}\n\n[The rest was too long to keep.]`;
   if (files.length) text = `${text}\n\n[Attached but not kept: ${files.slice(0, 10).join(', ')}]`.trim();
-  const r = await room(env).mail({ email: from, name: line(email.from?.name, 80) || from, topic: line(email.subject, 120) || 'No subject', text: text || '[This email had no words in it.]', mid: /^<[^\s<>]{1,250}>$/.test(email.messageId || '') ? email.messageId : undefined });
+  const r = await room(env).mail({ email: from, name: line(email.from?.name, 80) || from, topic: line(email.subject, 120) || 'No subject', text: text || '[This email had no words in it.]', mid: /^<[^\s<>]{1,250}>$/.test(email.messageId || '') ? email.messageId : undefined, real: realSender(email, from) });
   if (!r.ok) message.setReject('Too many emails right now. Please try again later.');
 }
 

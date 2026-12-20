@@ -254,6 +254,17 @@ const oversized = { ...incoming, rawSize: 200 * 1024, rejection: '', setReject(r
 await worker.email(oversized, env);
 check(oversized.rejection.includes('too large'), 'oversized inbound email is rejected before parsing');
 
+// ---- email to the VPS's own address: only a proven sender may get an automatic answer
+{
+  const took = [], was = env; env = makeEnv({ CHAT_KEY: 'on', MAILBOX: 'vps@jaegergrs.com', CHAT: { idFromName: (n) => n, get: () => ({ mail: async (m) => { took.push(m); return { ok: true }; } }) } });
+  const PASS = 'Authentication-Results: mx.cloudflare.net;\r\n dkim=pass header.d=example.net; dmarc=pass header.from=example.net policy.dmarc=reject; spf=pass', FAIL = PASS.replace('dmarc=pass', 'dmarc=fail');
+  const real = async (heads, from = 'person@example.net') => { const raw = [...heads, `From: Alex <${from}>`, 'To: vps@jaegergrs.com', 'Subject: Code', 'Message-ID: <a@example.net>', 'Content-Type: text/plain; charset=utf-8', '', 'My code never came'].join('\r\n'); await worker.email({ from, to: 'vps@jaegergrs.com', headers: new Headers(), rawSize: raw.length, raw: new Response(raw).body, setReject(x) { took.push({ rejected: x }); } }, env); return took.at(-1); };
+  let m = await real([PASS]); check(m.real === true && m.email === 'person@example.net' && m.text === 'My code never came', 'a proven sender is marked as proven', m);
+  check((await real([])).real === false, 'no check, not proven'); check((await real([FAIL])).real === false, 'a failed check is not proven'); check((await real([PASS, FAIL])).real === false, 'two checks that disagree are not proven');
+  check((await real([PASS.replace('mx.cloudflare.net', 'mx.evil.example')])).real === false, 'a check the sender wrote does not count'); check((await real([PASS, 'Auto-Submitted: auto-generated'])).real === false && (await real([PASS, 'List-Id: <x.example.net>'])).real === false && (await real([PASS], 'no-reply@example.net')).real === false, 'machines and lists get no automatic answer');
+  env = was;
+}
+
 const rsa = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);
 const publicJwk = await crypto.subtle.exportKey('jwk', rsa.publicKey);
 publicJwk.kid = 'test-access-key';
