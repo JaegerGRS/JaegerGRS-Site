@@ -9,29 +9,54 @@ const clean = (value, max) => String(value || '').replace(/[\r\n\x00-\x1F\x7F]+/
 // A link in a web-style email keeps its real address, next to its words
 const showLinks = (html) => html.split(/<\/a\s*>/i).map((part, n, all) => {
   const at = n < all.length - 1 ? part.toLowerCase().lastIndexOf('<a ') : -1, url = at < 0 ? '' : /\bhref\s*=\s*["']?(https?:\/\/[^"'<>\s]+)/i.exec(part.slice(at, at + 4000))?.[1];
-  return url && !part.slice(at).replace(/<[^>]*>/g, '').includes(url) ? `${part} (${url}) ` : part;
+  return url && !part.slice(at).replace(/<[^<>]*>/g, '').includes(url) ? `${part} (${url}) ` : part;
 }).join('');
-function plainText(email) {
+// Everything below takes time in step with the email's size. The old one-line patterns could be made to run for minutes by an email
+// built for it (thousands of unclosed tags, or very long runs of spaces), which is the "ReDoS" trick.
+// <head>, <style>, <script> and <title> go with what is in them. An unclosed one is left as it is, and isn't looked for again.
+function dropBlocks(html) {
+  const open = /<(head|style|script|title)\b/gi, unclosed = new Set(); let out = '', from = 0, m;
+  while ((m = open.exec(html))) {
+    const tag = m[1].toLowerCase(); if (unclosed.has(tag)) continue;
+    const close = new RegExp(`</${tag}\\s*>`, 'gi'); close.lastIndex = open.lastIndex; const c = close.exec(html);
+    if (!c) { unclosed.add(tag); continue; }
+    out += `${html.slice(from, m.index)} `; from = open.lastIndex = c.index + c[0].length;
+  }
+  return out + html.slice(from);
+}
+// Spaces and tabs at the ends of lines
+const trimLineEnds = (text) => text.split('\n').map((l) => { let end = l.length; while (end && (l[end - 1] === ' ' || l[end - 1] === '\t')) end--; return l.slice(0, end); }).join('\n');
+export function plainText(email) {
   if (email.text) return email.text.replace(/\r\n?/g, '\n').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '').trim();
-  return showLinks(String(email.html || '').slice(0, 500_000))
-    .replace(/<(head|style|script|title)\b[\s\S]*?<\/\1\s*>/gi, ' ')
-    .replace(/<(br|\/p|\/div|\/li|\/tr)\b[^>]*>/gi, '\n')
-    .replace(/<[^>]*>/g, ' ')
+  return trimLineEnds(dropBlocks(showLinks(String(email.html || '').slice(0, 500_000)))
+    .replace(/<(br|\/p|\/div|\/li|\/tr)\b[^<>]*>/gi, '\n')
+    .replace(/<[^<>]*>/g, ' ')
     .replace(/&nbsp;/gi, ' ')
     .replace(/&amp;/gi, '&')
     .replace(/&lt;/gi, '<')
     .replace(/&gt;/gi, '>')
     .replace(/&quot;/gi, '"')
-    .replace(/&#39;/gi, "'")
-    .replace(/[ \t]+\n/g, '\n')
+    .replace(/&#39;/gi, "'"))
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 }
 
-// What the person wrote, without the copy of the earlier emails that email apps add underneath.
+// What the person wrote, without the copy of the earlier emails that email apps add underneath. It goes line by line, so a long or
+// strange email can't make it slow. "On 1 May, Sam <sam@example.com> wrote:" (on one line or two), "-----Original Message-----",
+// and lines starting with > at the very end.
+const SAID = /^\s*(?:On|Am|Le|El) [^\n]{5,200}(?:wrote|schrieb|écrit|escribió)\s*:\s*$/i;
+const SAID_START = /^\s*(?:On|Am|Le|El) [^\n]{5,200}$/i, SAID_END = /^[^\n]{0,200}(?:wrote|schrieb|écrit|escribió)\s*:\s*$/i;
+const FORWARDED = /^\s*-{2,}\s*Original Message\s*-{2,}/i;
 export function newWords(text) {
-  const cut = text.replace(/\n\s*(On|Am|Le|El) [^\n]{5,200}(\n[^\n]{0,200})?(wrote|schrieb|écrit|escribió)\s*:\s*\n[\s\S]*$/i, '').replace(/\n\s*-{2,}\s*Original Message\s*-{2,}[\s\S]*$/i, '').replace(/(\n>[^\n]*)+\s*$/, '').trim();
-  return cut || text;
+  let lines = text.split('\n');
+  const said = lines.findIndex((l, i) => i > 0 && i < lines.length - 1 && (SAID.test(l) || (i < lines.length - 2 && SAID_START.test(l) && SAID_END.test(lines[i + 1]))));
+  if (said > 0) lines = lines.slice(0, said);
+  const old = lines.findIndex((l, i) => i > 0 && FORWARDED.test(l));
+  if (old > 0) lines = lines.slice(0, old);
+  let end = lines.length; while (end > 0 && !lines[end - 1].trim()) end--;
+  let quoted = end; while (quoted > 1 && lines[quoted - 1].startsWith('>')) quoted--;
+  if (quoted < end) lines = lines.slice(0, quoted);
+  return lines.join('\n').trim() || text;
 }
 
 const header = (email, name) => (email.headers || []).filter((h) => h.key === name).map((h) => String(h.value));
@@ -64,7 +89,7 @@ export async function receiveMailbox(message, env, to) {
     const from = clean(email.from?.address || message.from, 254).toLowerCase(); if (!EMAIL_RE.test(from)) return await refuse('The sender address is invalid.');
     if (automatic(email, from) && await copy()) return;
     const files = email.attachments.filter((a) => a.disposition !== 'inline').map((a) => line(a.filename || 'a file', 60)).slice(0, 10);
-    let text = newWords(words(plainText(email))); if (text.length > 19_000) text = `${text.slice(0, 19_000)}\n\n[The rest was too long to keep.]`;
+    let text = newWords(words(plainText(email)).slice(0, 200_000)); if (text.length > 19_000) text = `${text.slice(0, 19_000)}\n\n[The rest was too long to keep.]`;
     if (files.length) text = `${text}\n\n${await copy() ? `[Attached: ${files.join(', ')}. The original email, with everything in it, is in your own inbox.]` : `[Attached but not kept: ${files.join(', ')}]`}`.trim();
     const r = await room(env).mail({ to, email: from, name: line(email.from?.name, 80) || from, topic: line(email.subject, 120) || 'No subject', text: text || '[This email had no words in it.]', mid: /^<[^\s<>]{1,250}>$/.test(email.messageId || '') ? email.messageId : undefined, real: realSender(email, from) });
     if (!r.ok) await refuse('Too many emails right now. Please try again later.');
