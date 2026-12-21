@@ -291,7 +291,7 @@ globalThis.fetch = async (url, options) => String(url).endsWith('/cdn-cgi/access
   ? Response.json({ keys: [publicJwk] })
   : originalFetch(url, options);
 const part = (value) => Buffer.from(JSON.stringify(value)).toString('base64url');
-const jwt = async (email = 'contact@jaegergrs.com') => {
+const jwt = async (email = 'owner@example.test') => {
   const head = part({ alg: 'RS256', kid: publicJwk.kid, typ: 'JWT' });
   const claims = part({ iss: 'https://portfolio.cloudflareaccess.com', aud: ['inbox-audience'], exp: Math.floor(Date.now() / 1000) + 300, email });
   const input = `${head}.${claims}`;
@@ -302,7 +302,7 @@ env = makeEnv({
   INBOX_DB: inboxDb,
   ACCESS_TEAM_DOMAIN: 'https://portfolio.cloudflareaccess.com',
   ACCESS_AUD: 'inbox-audience',
-  INBOX_ALLOWED_EMAIL: 'contact@jaegergrs.com',
+  INBOX_ALLOWED_EMAIL: 'owner@example.test',
 });
 r = await req('/api/inbox/messages');
 check(r.status === 401, 'private inbox rejects requests without Cloudflare Access JWT');

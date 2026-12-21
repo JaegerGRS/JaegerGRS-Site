@@ -15,7 +15,7 @@ The system does not accept attachments. It rejects inbound emails larger than 12
 
 ## Cloudflare setup still required
 
-1. In Cloudflare Zero Trust, create a self-hosted Access application covering `jaegergrs.com/inbox*` and `jaegergrs.com/api/inbox*`. Add an allow policy for only `contact@jaegergrs.com` (or another address you explicitly choose).
+1. In Cloudflare Zero Trust, create a self-hosted Access application covering `jaegergrs.com/inbox*` and `jaegergrs.com/api/inbox*`. Add an allow policy for only `your-private-gmail@example.com` (or another address you explicitly choose).
 2. Set `ACCESS_TEAM_DOMAIN` to the exact HTTPS team domain (for example, `https://<team>.cloudflareaccess.com`) and `ACCESS_AUD` to the Access application's audience tag in `[vars]` in `wrangler.toml`. `INBOX_ALLOWED_EMAIL` is currently set there to the existing contact destination. Keep the Access policy and Worker allowlist consistent; don't set these only in the dashboard, because the CI deploy uses the checked-in Wrangler configuration.
 3. In Cloudflare Email Service, onboard `jaegergrs.com` and verify `website@jaegergrs.com` as a permitted sender. This is required for notifications and replies; a previous production send attempt failed because the sender was unverified.
 4. In Cloudflare Email Routing, configure `contact@jaegergrs.com` to route to the `jaegergrs-portfolio` Worker, then add `INBOX_REPLY_TO = "contact@jaegergrs.com"` to `[vars]` in `wrangler.toml`. Public DNS currently has no MX record. Email Routing may request MX and other records; review and explicitly approve those changes before applying them. No DNS records have been changed.
