@@ -8,7 +8,7 @@ export default [
   file: 'privacy/index.html', section: '',
   title: 'Privacy', desc: 'What jaegergrs.com keeps about you and for how long. No cookies, no ads and no tracking. Messages, and how to have yours deleted.',
   crumbs: [['Privacy']],
-  body: `${hero('Privacy', 'What this site <span class="gradient">keeps.</span>', 'What this site keeps about you, why, and for how long. The short version: very little, and nothing for adverts.')}
+  body: `${hero('Privacy', 'What this site keeps.', 'What this site keeps about you, why, and for how long. The short version: very little, and nothing for adverts.')}
 <section class="section container"><div class="prose">
 <h2>Who runs this site</h2>
 <p>This site is run by Jaeger Stratton in the UK. For anything on this page, email <a class="inline" href="${MAIL}">${CONTACT_EMAIL}</a>.</p>
