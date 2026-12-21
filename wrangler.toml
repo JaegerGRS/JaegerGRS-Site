@@ -1,7 +1,7 @@
 name = "jaegergrs-portfolio"
 main = "src/worker.mjs"
 compatibility_date = "2026-10-14"
-workers_dev = true
+workers_dev = false
 preview_urls = false
 
 [assets]
